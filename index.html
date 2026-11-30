@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Victor Ferreira</title>
+<meta name="description" content="Publicitário, locutor e editor de vídeo em Belém do Pará. Vídeos, locução, imagem com IA e música.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://victorferreira.art.br/">
+<meta property="og:title" content="Victor Ferreira">
+<meta property="og:description" content="Publicitário, locutor e editor de vídeo. De Belém do Pará para o mundo.">
+<meta property="og:image" content="https://victorferreira.art.br/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: personal portfolio of a Belém publicist, voice actor and songwriter, warm and confident
+   IDEA hand-painted river-boat lettering from Pará meets a broadcast waveform: a voice on air
+   PICTURE full-width live waveform under the name, playhead sweeping like a voice track
+   COLOUR açaí #2b0d2c ground, mango #ffb31a, guaraná red #e8402a, white text panels
+   TYPE Bungee (boat-sign lettering) for names and titles + Figtree for text
+   LAYOUT name across the top, waveform band beneath full width, bands below; phone stacks */
+:root{color-scheme:dark;--bg:#2b0d2c;--deep:#1f081f;--ink:#fff7ee;--soft:#e9d3e4;--mango:#ffb31a;--red:#e8402a;--panel:#fff7ee;--pink:#3d1440}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px max(5vw,16px)}
+.logo{font-family:Bungee,Impact,sans-serif;font-size:18px;color:var(--mango);text-decoration:none;text-shadow:2px 2px 0 var(--red)}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.links a{text-decoration:none;font-weight:600;font-size:15px;color:var(--soft);padding:6px 0}
+.links a:hover,.links a:focus-visible{color:var(--mango)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--mango);outline-offset:3px;border-radius:6px}
+.hero{padding-bottom:0}
+.name{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(46px,10.5vw,148px);line-height:.95;margin:0;color:var(--mango);text-shadow:.045em .045em 0 var(--red),.09em .09em 0 var(--deep);letter-spacing:-.01em;text-wrap:balance}
+.roles{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.roles li{border:2px solid var(--mango);color:var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:32px clamp(32px,5vw,72px);align-items:center}
+.heroGrid .wave{grid-column:1/-1}
+.name{font-size:clamp(46px,9vw,132px)}
+.heroRow{display:grid;gap:22px;margin-top:28px}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--soft);margin:0;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.photo{margin:0;position:relative;aspect-ratio:4/5;border-radius:999px 999px 24px 24px;overflow:hidden;background:var(--mango);box-shadow:14px 14px 0 var(--mango);max-width:460px;justify-self:end;width:100%}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:800;text-decoration:none;font-size:16px;border:2px solid transparent}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.main{background:var(--mango);color:var(--deep)}
+.btn.main:hover{background:#ffc54d}
+.btn.line{border-color:var(--ink);color:var(--ink)}
+.btn.line:hover{background:#ffffff12}
+.wave{position:relative;height:clamp(150px,22vw,260px);margin-top:clamp(28px,4vw,48px)}
+.wave svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.onair{position:absolute;left:0;top:10px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--ink);background:var(--red);padding:4px 12px;border-radius:6px}
+.onair i{width:9px;height:9px;border-radius:50%;background:#fff;display:block}
+h2{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 24px;color:var(--mango);text-wrap:balance}
+.about{background:var(--panel);color:#2b0d2c}
+.about h2{color:var(--red);text-shadow:none}
+.aboutGrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px 64px}
+.about p{margin:0 0 1em;max-width:62ch}
+.facts{display:grid;gap:14px;align-content:start}
+.fact{background:#2b0d2c;color:var(--ink);border-radius:16px;padding:20px 22px}
+.fact b{display:block;font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:22px;color:var(--mango);line-height:1.15;margin-bottom:4px}
+.fact span{color:var(--soft);font-size:15px}
+.work{background:var(--bg)}
+.intro{color:var(--soft);max-width:60ch;margin:-8px 0 32px}
+.client{margin-bottom:44px}
+.clientHead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:16px}
+.clientHead h3{margin:0;font-size:clamp(22px,2.6vw,28px);font-weight:800;line-height:1.2}
+.clientHead h3 i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:10px;vertical-align:1px}
+.clientHead p{margin:0;color:var(--soft);font-size:15px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:44px;height:44px;border-radius:50%;border:2px solid var(--soft);background:transparent;color:var(--ink);font:700 20px/1 Figtree,sans-serif;cursor:pointer}
+.arrows button:hover{border-color:var(--mango);color:var(--mango)}
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--mango) transparent}
+.clip{flex:0 0 clamp(220px,24vw,280px);scroll-snap-align:start;margin:0}
+.clip video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--pink)}
+.clip figcaption{padding:12px 4px 0}
+.clip b{display:block;font-size:17px;line-height:1.3}
+.tag{display:block;font-size:14px;font-weight:700;color:var(--mango);margin-top:2px}
+.more{margin-top:4px}
+.voice{background:var(--red);color:#fff}
+.voice h2{color:#fff;text-shadow:3px 3px 0 var(--deep)}
+.voiceGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+.voice p{margin:0 0 1em;max-width:52ch;font-size:18px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list li{background:#00000026;border-radius:12px;padding:14px 18px;font-weight:700;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.list li span{font-weight:500;opacity:.85}
+.voice .btn.main{background:#fff;color:var(--red)}
+.music{background:var(--deep)}
+.musicGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.disc{background:var(--bg);border-radius:20px;padding:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.disc svg{width:clamp(96px,14vw,140px);height:auto}
+.disc h3{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:24px;margin:0 0 6px;color:var(--mango);line-height:1.15}
+.disc p{margin:0 0 16px;color:var(--soft);font-size:15px}
+.disc .btns{display:flex;flex-wrap:wrap;gap:10px}
+.disc .btn{min-height:44px;padding:10px 16px;font-size:15px}
+.contact{background:var(--mango);color:var(--deep)}
+.contact h2{color:var(--deep);text-shadow:3px 3px 0 var(--red)}
+.contactGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:8px}
+.ch{display:block;background:var(--deep);color:var(--ink);text-decoration:none;border-radius:16px;padding:22px}
+.ch small{display:block;color:var(--mango);font-weight:700;font-size:14px;margin-bottom:4px}
+.ch b{font-size:clamp(18px,2vw,22px);white-space:nowrap}
+.ch:hover{background:#3d1440}
+footer{background:var(--deep);color:var(--soft);font-size:14px;text-align:center;padding:24px 16px}
+@media(max-width:860px){.heroGrid,.aboutGrid,.voiceGrid,.musicGrid{grid-template-columns:minmax(0,1fr)}.photo{justify-self:start;max-width:340px;margin-right:14px}}
+@media(max-width:600px){.links{gap:2px 14px}.links a{font-size:14px}.disc{grid-template-columns:minmax(0,1fr)}.disc svg{width:110px}.name{text-shadow:.04em .04em 0 var(--red)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Seções">
+  <div class="wrap">
+    <a class="logo" href="#topo">Victor Ferreira</a>
+    <div class="links">
+      <a href="#sobre">Sobre</a><a href="#trabalhos">Trabalhos</a><a href="#locucao">Locução</a><a href="#musica">Música</a><a href="#contato">Contato</a>
+    </div>
+  </div>
+</nav>
+
+<header id="topo" class="band hero">
+  <div class="wrap heroGrid">
+   <div class="heroText">
+    <h1 class="name">Victor<br>Ferreira</h1>
+    <ul class="roles">
+      <li>Publicitário</li><li>Locutor</li><li>Apresentador</li><li>Vídeo para redes</li><li>Imagem com IA</li><li>Compositor</li>
+    </ul>
+    <div class="heroRow">
+      <p class="lead">De Belém do Pará para o mundo. Ideia, texto, voz e imagem para marcas que querem falar com as pessoas de verdade.</p>
+      <div class="cta">
+        <a class="btn main" href="https://wa.me/5591984579233" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          Chamar no WhatsApp</a>
+        <a class="btn line" href="https://www.youtube.com/@victorferreira74" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>
+          Ver canal no YouTube</a>
+      </div>
+    </div>
+   </div>
+   <figure class="photo"><img src="victor.jpg" alt="Victor Ferreira de braços cruzados, sorrindo, com camisa polo escura" width="900" height="911"></figure>
+    <div class="wave" aria-hidden="true">
+      <div class="onair"><i></i>No ar</div>
+      <svg id="wave"></svg>
+    </div>
+  </div>
+</header>
+
+<section id="sobre" class="band about">
+  <div class="wrap aboutGrid">
+    <div>
+      <h2>Sobre mim</h2>
+      <p>Meu nome é Victor Ferreira. Sou publicitário, nasci em Belém do Pará e continuo morando aqui. Entrei cedo na propaganda e aprendi na prática, passando por quase todas as etapas de uma agência: criei ideias, escrevi textos, pensei imagens e acompanhei produções do começo ao fim.</p>
+      <p>Sou locutor profissional e apresento comerciais e vídeos. Também crio conteúdo e peças para as redes. Já participei de muitos projetos, às vezes na frente da câmera, às vezes nos bastidores da criação, e em todos busco a mesma coisa: uma comunicação com personalidade, que fale com as pessoas de um jeito real.</p>
+      <p>Hoje boa parte do meu dia também é dedicada à edição de imagens com inteligência artificial e à filmagem e edição de vídeos para redes sociais. São ferramentas novas, mas o objetivo continua o mesmo: contar boas histórias e fazer a mensagem chegar.</p>
+      <p>Fora da publicidade, a arte sempre esteve comigo. Escrevi o livro infantil "Uma Aventura na Fazenda da Vovó" e componho músicas no estilo brega melody. Como Victor SZA Ferreira, tenho canções no Spotify, na Apple Music e na Amazon Music.</p>
+      <p>Escrita, música e audiovisual são as formas que encontrei de dizer o que penso, sinto e vejo. Este espaço reúne um pouco desse caminho e dos trabalhos que venho fazendo. Obrigado pelo seu tempo, e espero que algo aqui converse com você.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Belém do Pará</b><span>Onde nasci, moro e trabalho</span></div>
+      <div class="fact"><b>Agência</b><span>Criação, texto, imagem e produção, aprendidos na prática</span></div>
+      <div class="fact"><b>Voz</b><span>Locução profissional e apresentação de comerciais e vídeos</span></div>
+      <div class="fact"><b>Vídeo e IA</b><span>Filmagem, edição para redes e imagens com inteligência artificial</span></div>
+      <div class="fact"><b>Autor</b><span>Livro infantil "Uma Aventura na Fazenda da Vovó"</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="trabalhos" class="band work">
+  <div class="wrap">
+    <h2>Trabalhos</h2>
+    <p class="intro">Vídeos que editei para marcas do Pará: campanhas de saúde, datas comemorativas, segurança do trabalho, ESG e animação com IA. Toque para assistir.</p>
+    <div id="works"></div>
+    <a class="btn line more" href="https://www.youtube.com/@victorferreira74" target="_blank" rel="noopener">Ver mais trabalhos no YouTube</a>
+  </div>
+</section>
+
+<section id="locucao" class="band voice">
+  <div class="wrap voiceGrid">
+    <div>
+      <h2>Locução</h2>
+      <p>Voz para comerciais, vídeos institucionais, chamadas de rádio e conteúdo para redes. Do tom caloroso ao varejo animado, a leitura vem pensada junto com a ideia, porque antes de locutor eu sou publicitário.</p>
+      <a class="btn main" href="https://wa.me/5591984579233" target="_blank" rel="noopener">Pedir um teste de voz</a>
+    </div>
+    <ul class="list">
+      <li>Comerciais de TV e rádio <span>varejo, saúde, institucional</span></li>
+      <li>Vídeos institucionais <span>empresas e marcas</span></li>
+      <li>Apresentação em vídeo <span>diante da câmera</span></li>
+      <li>Conteúdo para redes <span>reels, stories, YouTube</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="musica" class="band music">
+  <div class="wrap">
+    <h2>Música e livro</h2>
+    <div class="musicGrid">
+      <div class="disc">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#120512"/><g fill="none" stroke="#ffffff1a"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="32"/></g><path d="M60 4a56 56 0 0 1 48 28" stroke="#ffffff30" stroke-width="3" fill="none"/><circle cx="60" cy="60" r="22" fill="#e8402a"/><circle cx="60" cy="60" r="12" fill="#ffb31a"/><circle cx="60" cy="60" r="3" fill="#120512"/></svg>
+        <div>
+          <h3>Victor SZA Ferreira</h3>
+          <p>Brega melody autoral, nas plataformas de música.</p>
+          <div class="btns">
+            <a class="btn main" href="https://open.spotify.com/artist/2aXOLK7ksqHecxcSOxXCGL" target="_blank" rel="noopener">Ouvir no Spotify</a>
+            <a class="btn line" href="https://music.apple.com/br/artist/victor-sza-ferreira/1449168271" target="_blank" rel="noopener">Apple Music</a>
+          </div>
+        </div>
+      </div>
+      <div class="disc">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="10" width="78" height="100" rx="6" fill="#7fb63d"/><rect x="22" y="10" width="10" height="100" rx="3" fill="#5c8a26"/><path d="M32 78q16-14 34-6t34-4v32a6 6 0 0 1-6 6H32z" fill="#4e7a1f"/><circle cx="78" cy="34" r="10" fill="#ffb31a"/><path d="M46 70h26v-14l-13-10-13 10z" fill="#e8402a"/><rect x="55" y="60" width="8" height="10" fill="#fff7ee"/></svg>
+        <div>
+          <h3>Uma Aventura na Fazenda da Vovó</h3>
+          <p>Meu livro infantil, publicado na Amazon.</p>
+          <div class="btns"><a class="btn main" href="https://www.amazon.com.br/dp/B0CW1H4DBP" target="_blank" rel="noopener">Ver na Amazon</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="band contact">
+  <div class="wrap">
+    <h2>Vamos conversar?</h2>
+    <p style="margin:0 0 16px;max-width:52ch;font-weight:500">Para orçamento de locução, vídeo, conteúdo ou campanha, me chama direto.</p>
+    <div class="contactGrid">
+      <a class="ch" href="https://wa.me/5591984579233" target="_blank" rel="noopener"><small>WhatsApp</small><b>(91) 98457-9233</b></a>
+      <a class="ch" href="https://www.instagram.com/victorferreira74" target="_blank" rel="noopener"><small>Instagram</small><b>@victorferreira74</b></a>
+      <a class="ch" href="https://www.youtube.com/@victorferreira74" target="_blank" rel="noopener"><small>YouTube</small><b>@victorferreira74</b></a>
+    </div>
+  </div>
+</section>
+
+<footer>Victor Ferreira · Publicitário e locutor · Belém do Pará</footer>
+
+<script>
+{
+  let seed = 42;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const clients = [
+    {name:'Kapa Capital Facilities', sub:'Edição de vídeos para os 15 anos da empresa', color:'#1d8fd6', clips:[
+      {n:1, t:'NR 32: uso de adornos em serviço', tag:'Segurança do trabalho'},
+      {n:2, t:'Dia do Surdo', tag:'Data comemorativa'},
+      {n:3, t:'Setembro Amarelo', tag:'Animação com IA'},
+      {n:8, t:'Halloween Kapa', tag:'Animação com IA'}
+    ]},
+    {name:'Unimed Belém', sub:'Edição de vídeos de saúde, ESG e ações da cooperativa', color:'#2fa36b', clips:[
+      {n:4, t:'Carros elétricos', tag:'Sustentabilidade e ESG'},
+      {n:5, t:'Feliz Dia do Médico', tag:'Data comemorativa'},
+      {n:6, t:'Programa Sorria', tag:'Ação social'},
+      {n:7, t:'Plantio na Escola Jarbas', tag:'Educação ambiental'}
+    ]}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  document.getElementById('works').innerHTML = clients.map((c, ci) =>
+    '<div class="client"><div class="clientHead"><div><h3><i style="background:' + c.color + '"></i>' + esc(c.name) + '</h3><p>' + esc(c.sub) + '</p></div>' +
+    '<div class="arrows"><button type="button" data-r="' + ci + '" data-d="-1" aria-label="Vídeos anteriores">‹</button><button type="button" data-r="' + ci + '" data-d="1" aria-label="Próximos vídeos">›</button></div></div>' +
+    '<div class="reel" id="reel' + ci + '" tabindex="0">' + c.clips.map(v =>
+      '<figure class="clip"><video src="v/v' + v.n + '.mp4" poster="v/p' + v.n + '.jpg" controls playsinline preload="none"></video><figcaption><b>' + esc(v.t) + '</b><span class="tag">' + esc(v.tag) + '</span></figcaption></figure>'
+    ).join('') + '</div></div>').join('');
+  document.querySelectorAll('.arrows button').forEach(b => b.addEventListener('click', () => {
+    const r = document.getElementById('reel' + b.dataset.r);
+    r.scrollBy({left: Number(b.dataset.d) * r.clientWidth * .8, behavior: 'smooth'});
+  }));
+  document.querySelectorAll('.reel').forEach(r => r.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); r.scrollBy({left: (e.key === 'ArrowRight' ? 1 : -1) * r.clientWidth * .8, behavior: 'smooth'}); }
+  }));
+  const vids = [...document.querySelectorAll('.clip video')];
+  vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v) o.pause(); })));
+
+  const s = document.getElementById('wave');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let amps = [], W = 0, H = 0, t0 = performance.now(), raf = 0;
+  const build = () => {
+    W = s.clientWidth; H = s.clientHeight;
+    const gap = W < 520 ? 7 : 9, n = Math.floor(W / gap);
+    seed = 42; amps = [];
+    for (let k = 0; k < n; k++) {
+      const env = Math.sin(Math.PI * k / n) ** .6;
+      const beat = .45 + .55 * Math.abs(Math.sin(k * .21) * Math.cos(k * .047));
+      amps.push(Math.max(.05, env * beat * (.55 + rnd() * .45)));
+    }
+    s.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    let html = '<line x1="0" x2="' + W + '" y1="' + H / 2 + '" y2="' + H / 2 + '" stroke="#ffffff22"/>';
+    amps.forEach((a, k) => {
+      const h = a * (H - 50), x = k * gap + gap / 2;
+      html += '<rect class="b" x="' + (x - 2) + '" y="' + (H / 2 + 12 - h / 2) + '" width="4" height="' + h.toFixed(1) + '" rx="2"/>';
+    });
+    html += '<line id="ph" y1="34" y2="' + H + '" stroke="#e8402a" stroke-width="3"/>';
+    s.innerHTML = html;
+    paint(still ? .62 : ((performance.now() - t0) / 14000) % 1);
+  };
+  const paint = p => {
+    const bars = s.querySelectorAll('.b'), cut = Math.floor(p * bars.length);
+    bars.forEach((r, k) => r.setAttribute('fill', k < cut ? '#ffb31a' : '#6a3a66'));
+    const ph = s.querySelector('#ph');
+    if (ph) { const x = p * W; ph.setAttribute('x1', x); ph.setAttribute('x2', x); }
+  };
+  const loop = () => { paint(((performance.now() - t0) / 14000) % 1); raf = setTimeout(() => requestAnimationFrame(loop), 120); };
+  const ro = new ResizeObserver(build);
+  ro.observe(s);
+  if (!still) loop();
+}
+</script>
+</body>
+</html>
