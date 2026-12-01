@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Victor Ferreira · Cartão</title>
+<meta name="description" content="Cartão digital de Victor Ferreira: publicitário, locutor e editor de vídeo em Belém do Pará.">
+<meta name="theme-color" content="#2b0d2c">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://victorferreira.art.br/cartao/">
+<meta property="og:title" content="Victor Ferreira · Cartão digital">
+<meta property="og:description" content="Locução, vídeo para redes e imagem com IA. Toque para salvar meu contato.">
+<meta property="og:image" content="https://victorferreira.art.br/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="foto.jpg">
+<link rel="apple-touch-icon" href="foto.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, personal, one object in the hand
+   IDEA a painted river-boat sign from Belém shrunk into a pocket card
+   PICTURE the card itself: arched photo, name in boat lettering, action buttons
+   COLOUR açaí #2b0d2c, mango #ffb31a, guaraná red #e8402a, cream ink
+   TYPE Bungee for the name, Figtree for everything else
+   LAYOUT one centred card that fills a phone screen; on desktop it floats on açaí with the QR beside it */
+:root{color-scheme:dark;--bg:#2b0d2c;--deep:#1f081f;--card:#3a1239;--ink:#fff7ee;--soft:#e9d3e4;--mango:#ffb31a;--red:#e8402a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+.stage{display:flex;gap:40px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
+.card{width:min(100%,400px);background:var(--bg);border-radius:28px;padding:28px 22px 22px;box-shadow:10px 10px 0 var(--mango);position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:130px;background:repeating-linear-gradient(90deg,#ffb31a22 0 4px,transparent 4px 10px);mask:linear-gradient(#000,transparent)}
+.top{position:relative;display:grid;justify-items:center;text-align:center}
+.photo{width:132px;height:160px;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--mango);box-shadow:6px 6px 0 var(--red)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+h1{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1;margin:22px 0 0;color:var(--mango);text-shadow:3px 3px 0 var(--red)}
+.role{margin:10px 0 0;font-weight:700;font-size:15px}
+.place{margin:2px 0 0;color:var(--soft);font-size:14px}
+.acts{display:grid;gap:10px;margin-top:22px}
+.b{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 16px;border-radius:16px;background:var(--card);font-weight:700;font-size:16px;border:0;color:var(--ink);font-family:inherit;cursor:pointer;width:100%;text-align:left}
+.b svg{width:24px;height:24px;flex:none}
+.b small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+.b.main{background:var(--mango);color:var(--deep)}
+.b.main small{color:#4a2a10}
+.b.save{background:var(--ink);color:var(--deep)}
+.b.save small{color:#5b4a55}
+.b:hover{filter:brightness(1.08)}
+.b:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.ic{display:grid;place-items:center;gap:4px;padding:12px 4px;border-radius:14px;background:var(--card);font-size:12px;font-weight:700;color:var(--soft);min-height:64px}
+.ic svg{width:22px;height:22px;color:var(--ink)}
+.foot{display:flex;gap:8px;margin-top:10px}
+.foot .b{min-height:48px;justify-content:center;font-size:15px;background:transparent;border:2px solid #ffffff2a}
+.qrbox{display:none;margin-top:14px;background:var(--ink);border-radius:18px;padding:18px;text-align:center;color:var(--deep)}
+.qrbox.on{display:block}
+.qrbox img{width:200px;height:200px;display:block;margin:0 auto 8px}
+.qrbox p{margin:0;font-size:14px;font-weight:700}
+.side{display:none;text-align:center;color:var(--soft);max-width:260px}
+.side img{width:220px;height:220px;background:var(--ink);padding:14px;border-radius:20px;display:block;margin:0 auto 14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--deep);padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(min-width:820px){.side{display:block}.qrbtn{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="card" aria-label="Cartão de Victor Ferreira">
+    <div class="top">
+      <div class="photo"><img src="foto.jpg" alt="Victor Ferreira" width="240" height="240"></div>
+      <h1>Victor<br>Ferreira</h1>
+      <p class="role">Publicitário · Locutor · Vídeo e IA</p>
+      <p class="place">De Belém do Pará para o mundo</p>
+    </div>
+
+    <div class="acts">
+      <a class="b main" href="https://wa.me/5591984579233?text=Ol%C3%A1%20Victor!%20Vi%20seu%20cart%C3%A3o%20digital%20e%20quero%20fazer%20um%20or%C3%A7amento." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+        <span>Pedir orçamento<small>(91) 98457-9233 no WhatsApp</small></span>
+      </a>
+      <a class="b save" href="victor-ferreira.vcf" download="victor-ferreira.vcf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>
+        <span>Salvar na agenda<small>Adiciona meu contato com foto</small></span>
+      </a>
+      <a class="b" href="https://victorferreira.art.br/#trabalhos">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <span>Ver meus trabalhos<small>Vídeos da Kapa, Unimed Belém e mais</small></span>
+      </a>
+    </div>
+
+    <div class="row">
+      <a class="ic" href="https://www.instagram.com/victorferreira74" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+      <a class="ic" href="https://www.youtube.com/@victorferreira74" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>YouTube</a>
+      <a class="ic" href="https://open.spotify.com/artist/2aXOLK7ksqHecxcSOxXCGL" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.6.6 0 0 1-.9.2c-2.4-1.5-5.4-1.8-9-1a.6.6 0 1 1-.3-1.2c3.9-.9 7.2-.5 9.9 1.1.3.2.4.6.3.9zm1.2-2.8a.8.8 0 0 1-1 .3c-2.7-1.7-6.9-2.2-10.1-1.2a.8.8 0 1 1-.5-1.5c3.7-1.1 8.3-.6 11.4 1.4.4.2.5.7.2 1zm.1-2.9C14.7 8.8 9.4 8.6 6.3 9.5a.9.9 0 1 1-.5-1.8c3.5-1.1 9.4-.9 13.1 1.3a.9.9 0 0 1-1 1.7z"/></svg>Música</a>
+      <a class="ic" href="https://www.amazon.com.br/dp/B0CW1H4DBP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4z"/><path d="M12 5v16"/></svg>Livro</a>
+    </div>
+
+    <div class="foot">
+      <button class="b" type="button" id="share">Compartilhar</button>
+      <button class="b qrbtn" type="button" id="qr" aria-expanded="false" aria-controls="qrbox">QR code</button>
+    </div>
+    <div class="qrbox" id="qrbox">
+      <img src="qr.svg" alt="QR code para victorferreira.art.br/cartao">
+      <p>Aponte a câmera para abrir este cartão</p>
+    </div>
+  </section>
+
+  <aside class="side">
+    <img src="qr.svg" alt="QR code para victorferreira.art.br/cartao">
+    <p>Aponte a câmera do celular para abrir o cartão e salvar o contato.</p>
+  </aside>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  const url = 'https://victorferreira.art.br/cartao/';
+  const toast = document.getElementById('toast');
+  const say = t => { toast.textContent = t; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 2200); };
+  document.getElementById('share').addEventListener('click', async () => {
+    try {
+      if (navigator.share) { await navigator.share({title: 'Victor Ferreira', text: 'Cartão digital de Victor Ferreira', url}); return; }
+      await navigator.clipboard.writeText(url); say('Link copiado');
+    } catch (e) { if (e && e.name !== 'AbortError') say(url); }
+  });
+  const qb = document.getElementById('qr'), box = document.getElementById('qrbox');
+  qb.addEventListener('click', () => {
+    const on = box.classList.toggle('on');
+    qb.setAttribute('aria-expanded', on);
+    qb.textContent = on ? 'Fechar QR' : 'QR code';
+    if (on) box.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  });
+}
+</script>
+</body>
+</html>
