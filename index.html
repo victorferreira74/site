@@ -89,16 +89,16 @@ h2{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(32px,4.6
 .list li{background:#00000026;border-radius:12px;padding:14px 18px;font-weight:700;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .list li span{font-weight:500;opacity:.85}
 .voice .btn.main{background:#fff;color:var(--red)}
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .door{position:relative;display:block;overflow:hidden;min-height:clamp(230px,27vw,360px);padding:clamp(20px,2.6vw,36px);text-decoration:none;isolation:isolate}
-.door b{display:block;font:400 clamp(30px,3.4vw,46px)/1 Bungee,Impact,sans-serif}
+.door b{display:block;font:400 clamp(28px,3.6vw,50px)/1 Bungee,Impact,sans-serif}
 .door span{display:block;font-weight:700;margin-top:8px;max-width:15em;line-height:1.35}
 .door svg{position:absolute;z-index:-1;transition:transform .35s}
 .door:hover svg{transform:scale(1.05)}
 .door:focus-visible{outline-offset:-6px;border-radius:0}
 .dMus{background:var(--blue);color:#fff}.dMus svg{width:clamp(190px,23vw,310px);right:-5%;bottom:-24%}
 .dLiv{background:var(--sky);color:#0d3b2a}.dLiv svg{left:0;bottom:0;width:100%;height:56%}.dLiv img{position:absolute;z-index:-1;width:clamp(150px,16vw,220px);height:auto;right:7%;top:14%;transform:rotate(5deg);border-radius:4px 10px 10px 4px;box-shadow:0 14px 28px #0d3b2a80;transition:transform .35s}.dLiv:hover img{transform:rotate(2deg) scale(1.04)}.dLiv span{max-width:8.5em}
-.dYt{background:#fff;color:#1a1014}.dYt svg{width:clamp(140px,16vw,220px);right:7%;bottom:9%}
+.dRad{background:#a9dcc9;color:#12312a}.dRad svg{width:clamp(150px,16vw,230px);right:6%;bottom:8%}.dYt{background:#fff;color:#1a1014}.dYt svg{width:clamp(140px,16vw,220px);right:7%;bottom:9%}
 .music{background:var(--blue);color:#fff;overflow:hidden}
 .music h2{color:#fff;text-shadow:3px 3px 0 var(--rosa);margin-bottom:10px}
 .musicGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px clamp(32px,6vw,88px);align-items:center}
@@ -145,8 +145,8 @@ h2{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(32px,4.6
 .ch b{font-size:clamp(18px,2vw,22px);white-space:nowrap}
 .ch:hover{background:#3d1440}
 footer{background:var(--deep);color:var(--soft);font-size:14px;text-align:center;padding:24px 16px}
-@media(max-width:860px){.heroGrid,.aboutGrid,.voiceGrid,.musicGrid{grid-template-columns:minmax(0,1fr)}.ytGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bookGrid{grid-template-columns:minmax(0,1fr)}.cover{max-width:290px}.bookText{padding:0}.book{padding-bottom:150px}.book .farm{height:130px}.vinyl{max-width:300px;margin:auto}.photo{justify-self:start;max-width:340px;margin-right:14px}}
-@media(max-width:600px){.links{gap:2px 14px}.links a{font-size:14px}.doors{grid-template-columns:minmax(0,1fr)}.door{min-height:176px}.dMus svg{width:210px;right:-34px;bottom:-50px}.dMus span,.dYt span{max-width:9.5em}.dYt svg{width:124px;right:20px;bottom:32px}.dLiv{min-height:232px}.dLiv img{width:148px;right:28px;top:24px}.links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px;width:calc(100% + 16px)}.links a{flex:none}.logo{flex:1 0 100%}.ytGrid{gap:20px 12px}.yt b{font-size:15px}.shot svg{width:46px}.name{text-shadow:.04em .04em 0 var(--red)}}
+@media(max-width:860px){.heroGrid,.aboutGrid,.voiceGrid,.musicGrid{grid-template-columns:minmax(0,1fr)}.ytGrid,.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.bookGrid{grid-template-columns:minmax(0,1fr)}.cover{max-width:290px}.bookText{padding:0}.book{padding-bottom:150px}.book .farm{height:130px}.vinyl{max-width:300px;margin:auto}.photo{justify-self:start;max-width:340px;margin-right:14px}}
+@media(max-width:600px){.links{gap:2px 14px}.links a{font-size:14px}.doors{grid-template-columns:minmax(0,1fr)}.door{min-height:176px}.dMus svg{width:210px;right:-34px;bottom:-50px}.dMus span,.dYt span,.dRad span{max-width:9.5em}.door b{font-size:29px}.dRad svg{width:140px;right:18px;bottom:26px}.dYt svg{width:124px;right:20px;bottom:32px}.dLiv{min-height:232px}.dLiv img{width:148px;right:28px;top:24px}.links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px;width:calc(100% + 16px)}.links a{flex:none}.logo{flex:1 0 100%}.ytGrid{gap:20px 12px}.yt b{font-size:15px}.shot svg{width:46px}.name{text-shadow:.04em .04em 0 var(--red)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vinyl{animation:none}.door svg,.door img,.cover{transition:none}}
 </style>
 </head>
@@ -155,7 +155,7 @@ footer{background:var(--deep);color:var(--soft);font-size:14px;text-align:center
   <div class="wrap">
     <a class="logo" href="#topo">Victor Ferreira</a>
     <div class="links">
-      <a href="#sobre">Sobre</a><a href="#musica">Música</a><a href="#livro">Livro</a><a href="#trabalhos">Trabalhos</a><a href="#youtube">YouTube</a><a href="#locucao">Locução</a><a href="#contato">Contato</a>
+      <a href="#sobre">Sobre</a><a href="#musica">Música</a><a href="#livro">Livro</a><a href="#trabalhos">Trabalhos</a><a href="#youtube">YouTube</a><a href="radio/">Rádio</a><a href="#locucao">Locução</a><a href="#contato">Contato</a>
     </div>
   </div>
 </nav>
@@ -187,6 +187,7 @@ footer{background:var(--deep);color:var(--soft);font-size:14px;text-align:center
   <a class="door dMus" href="#musica"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="148" fill="#0c0b1e"/><g fill="none" stroke="#ffffff24" stroke-width="2"><circle cx="150" cy="150" r="134"/><circle cx="150" cy="150" r="120"/><circle cx="150" cy="150" r="106"/><circle cx="150" cy="150" r="92"/><circle cx="150" cy="150" r="78"/></g><g fill="none" stroke="#ffffff4d" stroke-width="10"><path d="M150 24a126 126 0 0 1 80 28"/><path d="M150 276a126 126 0 0 1-80-28"/></g><circle cx="150" cy="150" r="60" fill="#ff5fa8"/><circle cx="150" cy="150" r="8" fill="#0c0b1e"/></svg><b>Minhas<br>músicas</b><span>Brega melody autoral para ouvir e cantar</span></a>
   <a class="door dLiv" href="#livro"><svg viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><path d="M0 250Q220 130 520 230T1200 190V500H0z" fill="#8fd14f"/><path d="M0 330Q320 210 700 310T1200 270V500H0z" fill="#4fae45"/><path d="M0 420Q400 330 800 400T1200 380V500H0z" fill="#25803a"/></svg><img src="livro.jpg" alt="" width="885" height="1159"><b>Meu<br>livro</b><span>Uma Aventura na Fazenda da Vovó</span></a>
   <a class="door dYt" href="#youtube"><svg viewBox="0 0 144 100" aria-hidden="true"><path d="M16 0h112a16 16 0 0 1 16 16v68a16 16 0 0 1-16 16H16A16 16 0 0 1 0 84V16A16 16 0 0 1 16 0z" fill="#e00b1c"/><path d="M57 27v46l40-23z" fill="#fff"/></svg><b>No<br>YouTube</b><span>Comerciais e campanhas para assistir</span></a>
+  <a class="door dRad" href="radio/"><svg viewBox="0 0 400 330" aria-hidden="true"><path d="M70 110L320 20" stroke="#12312a" stroke-width="13" stroke-linecap="round"/><rect x="14" y="100" width="372" height="222" rx="36" fill="#d5301b"/><rect x="44" y="130" width="312" height="74" rx="10" fill="#fffdf4"/><path d="M70 204v-24m36 24v-40m36 40v-24m36 24v-40m36 40v-24m36 24v-40m36 40v-24" stroke="#12312a" stroke-width="5"/><path d="M238 130v74" stroke="#d5301b" stroke-width="9"/><circle cx="100" cy="263" r="36" fill="#12312a"/><circle cx="100" cy="263" r="13" fill="#ffd23f"/><path d="M170 243h180M170 263h180M170 283h180" stroke="#12312a" stroke-width="8" stroke-linecap="round"/></svg><b>Rádios<br>do mundo</b><span>Dial do Mundo, meu app para ouvir ao vivo</span></a>
 </div>
 
 <section id="sobre" class="band about">
