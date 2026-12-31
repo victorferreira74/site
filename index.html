@@ -18,13 +18,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: personal portfolio of a Belém publicist, voice actor and songwriter, warm and confident
-   IDEA hand-painted river-boat lettering from Pará meets a broadcast waveform: a voice on air
-   PICTURE full-width live waveform under the name, playhead sweeping like a voice track
-   COLOUR açaí #2b0d2c ground, mango #ffb31a, guaraná red #e8402a, white text panels
+/* occasion: personal portfolio of a Belém publicist, voice actor and songwriter, warm and confident
+   IDEA hand-painted river-boat lettering from Pará; each side of Victor gets its own colour world
+   PICTURE three big doors under the name: vinyl, farm, play button
+   COLOUR açaí ground, mango, guaraná red; own worlds: música blue+pink, livro sky+green, YouTube white+red
    TYPE Bungee (boat-sign lettering) for names and titles + Figtree for text
-   LAYOUT name across the top, waveform band beneath full width, bands below; phone stacks */
-:root{color-scheme:dark;--bg:#2b0d2c;--deep:#1f081f;--ink:#fff7ee;--soft:#e9d3e4;--mango:#ffb31a;--red:#e8402a;--panel:#fff7ee;--pink:#3d1440}
+   LAYOUT name and photo, three doors, full-width bands below; phone stacks */
+:root{color-scheme:dark;--bg:#2b0d2c;--deep:#1f081f;--ink:#fff7ee;--soft:#e9d3e4;--mango:#ffb31a;--red:#e8402a;--panel:#fff7ee;--pink:#3d1440;--blue:#1c34e0;--rosa:#ff5fa8;--sky:#8edcf7}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -39,12 +39,10 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-b
 .links a{text-decoration:none;font-weight:600;font-size:15px;color:var(--soft);padding:6px 0}
 .links a:hover,.links a:focus-visible{color:var(--mango)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--mango);outline-offset:3px;border-radius:6px}
-.hero{padding-bottom:0}
 .name{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(46px,10.5vw,148px);line-height:.95;margin:0;color:var(--mango);text-shadow:.045em .045em 0 var(--red),.09em .09em 0 var(--deep);letter-spacing:-.01em;text-wrap:balance}
 .roles{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
 .roles li{border:2px solid var(--mango);color:var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px}
 .heroGrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:32px clamp(32px,5vw,72px);align-items:center}
-.heroGrid .wave{grid-column:1/-1}
 .name{font-size:clamp(46px,9vw,132px)}
 .heroRow{display:grid;gap:22px;margin-top:28px}
 .lead{font-size:clamp(18px,2vw,21px);color:var(--soft);margin:0;max-width:30em}
@@ -57,10 +55,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--mango);outline-offs
 .btn.main:hover{background:#ffc54d}
 .btn.line{border-color:var(--ink);color:var(--ink)}
 .btn.line:hover{background:#ffffff12}
-.wave{position:relative;height:clamp(150px,22vw,260px);margin-top:clamp(28px,4vw,48px)}
-.wave svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.onair{position:absolute;left:0;top:10px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--ink);background:var(--red);padding:4px 12px;border-radius:6px}
-.onair i{width:9px;height:9px;border-radius:50%;background:#fff;display:block}
 h2{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 24px;color:var(--mango);text-wrap:balance}
 .about{background:var(--panel);color:#2b0d2c}
 .about h2{color:var(--red);text-shadow:none}
@@ -95,14 +89,49 @@ h2{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(32px,4.6
 .list li{background:#00000026;border-radius:12px;padding:14px 18px;font-weight:700;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .list li span{font-weight:500;opacity:.85}
 .voice .btn.main{background:#fff;color:var(--red)}
-.music{background:var(--deep)}
-.musicGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.disc{background:var(--bg);border-radius:20px;padding:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
-.disc svg{width:clamp(96px,14vw,140px);height:auto}
-.disc h3{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:24px;margin:0 0 6px;color:var(--mango);line-height:1.15}
-.disc p{margin:0 0 16px;color:var(--soft);font-size:15px}
-.disc .btns{display:flex;flex-wrap:wrap;gap:10px}
-.disc .btn{min-height:44px;padding:10px 16px;font-size:15px}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.door{position:relative;display:block;overflow:hidden;min-height:clamp(230px,27vw,360px);padding:clamp(20px,2.6vw,36px);text-decoration:none;isolation:isolate}
+.door b{display:block;font:400 clamp(30px,3.4vw,46px)/1 Bungee,Impact,sans-serif}
+.door span{display:block;font-weight:700;margin-top:8px;max-width:15em;line-height:1.35}
+.door svg{position:absolute;z-index:-1;transition:transform .35s}
+.door:hover svg{transform:scale(1.05)}
+.door:focus-visible{outline-offset:-6px;border-radius:0}
+.dMus{background:var(--blue);color:#fff}.dMus svg{width:clamp(190px,23vw,310px);right:-5%;bottom:-24%}
+.dLiv{background:var(--sky);color:#0d3b2a}.dLiv svg{left:0;bottom:0;width:100%;height:64%}
+.dYt{background:#fff;color:#1a1014}.dYt svg{width:clamp(140px,16vw,220px);right:7%;bottom:9%}
+.music{background:var(--blue);color:#fff;overflow:hidden}
+.music h2{color:#fff;text-shadow:3px 3px 0 var(--rosa);margin-bottom:10px}
+.musicGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px clamp(32px,6vw,88px);align-items:center}
+.vinyl{width:100%;max-width:440px;height:auto;display:block;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.music .big{font-size:20px;margin:0 0 22px;max-width:32em}
+.songs{list-style:none;margin:0 0 26px;padding:0}
+.songs li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border-top:2px solid #ffffff3d;padding:8px 0}
+.songs li:last-child{border-bottom:2px solid #ffffff3d}
+.songs .s{flex:1 1 170px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:21px;text-decoration:none;min-height:48px}
+.songs .s svg{width:40px;height:40px;flex:none}
+.songs .s:hover{color:#ffc3de}
+.songs .k{border:2px solid #fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;text-decoration:none}
+.songs .k:hover{background:#fff;color:var(--blue)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.music .btn.main{background:var(--rosa);color:#2b0016}.music .btn.main:hover{background:#ff8cc1}
+.book{position:relative;background:var(--sky);color:#0d3b2a;isolation:isolate;overflow:hidden;padding-bottom:clamp(190px,24vw,330px)}
+.book .farm{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:clamp(300px,42vw,520px)}
+.book h2{color:#0d3b2a;font-size:clamp(32px,4.6vw,56px);line-height:1.04;max-width:12em;margin-bottom:16px}
+.book p{font-size:20px;font-weight:500;max-width:24em;margin:0 0 22px}
+.book small{display:block;font-size:16px;font-weight:800;margin-bottom:10px}
+.book .btn.main{background:#0d3b2a;color:#fff}.book .btn.main:hover{background:#17573f}
+.tube{background:#fff;color:#1a1014}
+.tubeHead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-bottom:28px}
+.tube h2{color:#1a1014;margin-bottom:8px}.tube h2 em{font-style:normal;color:#e00b1c}
+.tubeHead p{margin:0;max-width:44ch}
+.tube .btn.main{background:#e00b1c;color:#fff}.tube .btn.main:hover{background:#b80715}
+.ytGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px}
+.yt a{display:block;text-decoration:none}
+.shot{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#1a1014}
+.shot img,.shot iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.shot svg{position:absolute;left:50%;top:50%;width:64px;transform:translate(-50%,-50%)}
+.yt b{display:block;margin-top:10px;line-height:1.3}
 .contact{background:var(--mango);color:var(--deep)}
 .contact h2{color:var(--deep);text-shadow:3px 3px 0 var(--red)}
 .contactGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:8px}
@@ -111,9 +140,9 @@ h2{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:clamp(32px,4.6
 .ch b{font-size:clamp(18px,2vw,22px);white-space:nowrap}
 .ch:hover{background:#3d1440}
 footer{background:var(--deep);color:var(--soft);font-size:14px;text-align:center;padding:24px 16px}
-@media(max-width:860px){.heroGrid,.aboutGrid,.voiceGrid,.musicGrid{grid-template-columns:minmax(0,1fr)}.photo{justify-self:start;max-width:340px;margin-right:14px}}
-@media(max-width:600px){.links{gap:2px 14px}.links a{font-size:14px}.disc{grid-template-columns:minmax(0,1fr)}.disc svg{width:110px}.name{text-shadow:.04em .04em 0 var(--red)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+@media(max-width:860px){.heroGrid,.aboutGrid,.voiceGrid,.musicGrid{grid-template-columns:minmax(0,1fr)}.ytGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.vinyl{max-width:300px;margin:auto}.photo{justify-self:start;max-width:340px;margin-right:14px}}
+@media(max-width:600px){.links{gap:2px 14px}.links a{font-size:14px}.doors{grid-template-columns:minmax(0,1fr)}.door{min-height:176px}.dMus svg{width:210px;right:-34px;bottom:-50px}.dMus span,.dYt span{max-width:9.5em}.dYt svg{width:124px;right:20px;bottom:32px}.dLiv{min-height:225px}.dLiv svg{height:58%;overflow:visible}.dLiv span{max-width:none}.book{padding-bottom:270px}.links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px;width:calc(100% + 16px)}.links a{flex:none}.logo{flex:1 0 100%}.ytGrid{gap:20px 12px}.yt b{font-size:15px}.shot svg{width:46px}.name{text-shadow:.04em .04em 0 var(--red)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vinyl{animation:none}.door svg{transition:none}}
 </style>
 </head>
 <body>
@@ -121,7 +150,7 @@ footer{background:var(--deep);color:var(--soft);font-size:14px;text-align:center
   <div class="wrap">
     <a class="logo" href="#topo">Victor Ferreira</a>
     <div class="links">
-      <a href="#sobre">Sobre</a><a href="#trabalhos">Trabalhos</a><a href="#locucao">Locução</a><a href="#musica">Música</a><a href="#contato">Contato</a>
+      <a href="#sobre">Sobre</a><a href="#musica">Música</a><a href="#livro">Livro</a><a href="#trabalhos">Trabalhos</a><a href="#youtube">YouTube</a><a href="#locucao">Locução</a><a href="#contato">Contato</a>
     </div>
   </div>
 </nav>
@@ -146,12 +175,14 @@ footer{background:var(--deep);color:var(--soft);font-size:14px;text-align:center
     </div>
    </div>
    <figure class="photo"><img src="victor.jpg" alt="Victor Ferreira de braços cruzados, sorrindo, com camisa polo escura" width="900" height="911"></figure>
-    <div class="wave" aria-hidden="true">
-      <div class="onair"><i></i>No ar</div>
-      <svg id="wave"></svg>
-    </div>
   </div>
 </header>
+
+<nav class="doors" aria-label="Destaques">
+  <a class="door dMus" href="#musica"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="148" fill="#0c0b1e"/><g fill="none" stroke="#ffffff24" stroke-width="2"><circle cx="150" cy="150" r="134"/><circle cx="150" cy="150" r="120"/><circle cx="150" cy="150" r="106"/><circle cx="150" cy="150" r="92"/><circle cx="150" cy="150" r="78"/></g><g fill="none" stroke="#ffffff4d" stroke-width="10"><path d="M150 24a126 126 0 0 1 80 28"/><path d="M150 276a126 126 0 0 1-80-28"/></g><circle cx="150" cy="150" r="60" fill="#ff5fa8"/><circle cx="150" cy="150" r="8" fill="#0c0b1e"/></svg><b>Minhas<br>músicas</b><span>Brega melody autoral para ouvir e cantar</span></a>
+  <a class="door dLiv" href="#livro"><svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1050" cy="80" r="52" fill="#ffd23f"/><g fill="#fff"><path d="M850 90a24 24 0 0 1 44-12 20 20 0 0 1 36 12z"/></g><path d="M0 250Q220 130 520 230T1200 190V500H0z" fill="#8fd14f"/><path d="M0 330Q320 210 700 310T1200 270V500H0z" fill="#4fae45"/><g transform="translate(690 160)"><path d="M0 60h150v90H0z" fill="#e8402a"/><path d="M-16 64L75 0l91 64z" fill="#8c1d12"/><path d="M52 90h46v60H52z" fill="#fff7ee"/><path d="M52 90l46 60M98 90l-46 60" stroke="#e8402a" stroke-width="5"/><circle cx="75" cy="40" r="11" fill="#ffd23f"/></g><g transform="translate(920 165)"><path d="M-8 40h16v90H-8z" fill="#7a4a21"/><circle r="50" cy="6" fill="#2b7d33"/><circle cx="-34" cy="32" r="32" fill="#2b7d33"/><circle cx="34" cy="32" r="32" fill="#2b7d33"/><g fill="#ffb31a"><circle cx="-24" cy="20" r="8"/><circle cx="14" cy="-8" r="8"/><circle cx="34" cy="34" r="8"/></g></g><path d="M0 420Q400 330 800 400T1200 380V500H0z" fill="#25803a"/><path d="M40 352v64M110 340v64M180 332v64M640 336v60M710 342v60M780 350v60" stroke="#fff" stroke-width="10"/><path d="M20 366q90-22 180-22M20 388q90-22 180-22M620 350q90 6 180 18M620 370q90 6 180 18" stroke="#fff" stroke-width="7" fill="none"/></svg><b>Meu livro</b><span>Uma Aventura na Fazenda da Vovó</span></a>
+  <a class="door dYt" href="#youtube"><svg viewBox="0 0 144 100" aria-hidden="true"><path d="M16 0h112a16 16 0 0 1 16 16v68a16 16 0 0 1-16 16H16A16 16 0 0 1 0 84V16A16 16 0 0 1 16 0z" fill="#e00b1c"/><path d="M57 27v46l40-23z" fill="#fff"/></svg><b>No<br>YouTube</b><span>Comerciais e campanhas para assistir</span></a>
+</nav>
 
 <section id="sobre" class="band about">
   <div class="wrap aboutGrid">
@@ -173,12 +204,46 @@ footer{background:var(--deep);color:var(--soft);font-size:14px;text-align:center
   </div>
 </section>
 
+<section id="musica" class="band music">
+  <div class="wrap musicGrid">
+    <svg class="vinyl" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="148" fill="#0c0b1e"/><g fill="none" stroke="#ffffff24" stroke-width="2"><circle cx="150" cy="150" r="134"/><circle cx="150" cy="150" r="120"/><circle cx="150" cy="150" r="106"/><circle cx="150" cy="150" r="92"/><circle cx="150" cy="150" r="78"/></g><g fill="none" stroke="#ffffff4d" stroke-width="10"><path d="M150 24a126 126 0 0 1 80 28"/><path d="M150 276a126 126 0 0 1-80-28"/></g><circle cx="150" cy="150" r="60" fill="#ff5fa8"/><path id="arco" d="M107 150a43 43 0 0 1 86 0" fill="none"/><text font-family="Bungee,Impact,sans-serif" font-size="14" fill="#2b0016" text-anchor="middle"><textPath href="#arco" startOffset="50%">Victor SZA</textPath></text><text x="150" y="187" font-family="Bungee,Impact,sans-serif" font-size="13" fill="#2b0016" text-anchor="middle">Ferreira</text><circle cx="150" cy="150" r="8" fill="#0c0b1e"/></svg>
+    <div>
+      <h2>Victor SZA Ferreira</h2>
+      <p class="big">É com esse nome que assino minhas canções de brega melody. Toque em uma para ouvir, ou solte a voz no karaokê.</p>
+      <ul class="songs"><li><a class="s" href="https://music.apple.com/br/album/perdoa/1449168270?i=1449168273" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ff5fa8"/><path d="M15 11v18l15-9z" fill="#2b0016"/></svg>Perdoa</a><a class="k" href="https://www.youtube.com/watch?v=aXXjpGjmuXE" target="_blank" rel="noopener" aria-label="Cantar no karaokê: Perdoa">Cantar no karaokê</a></li><li><a class="s" href="https://music.apple.com/br/album/vem-meu-amor/1449168270?i=1449168275" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ff5fa8"/><path d="M15 11v18l15-9z" fill="#2b0016"/></svg>Vem Meu Amor</a><a class="k" href="https://www.youtube.com/watch?v=3qlv7ihSOeQ" target="_blank" rel="noopener" aria-label="Cantar no karaokê: Vem Meu Amor">Cantar no karaokê</a></li><li><a class="s" href="https://music.apple.com/br/album/pra-ti/1449168270?i=1449168274" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#ff5fa8"/><path d="M15 11v18l15-9z" fill="#2b0016"/></svg>Pra Ti</a></li></ul>
+      <div class="btns">
+        <a class="btn main" href="https://open.spotify.com/artist/2aXOLK7ksqHecxcSOxXCGL" target="_blank" rel="noopener">Ouvir no Spotify</a>
+        <a class="btn line" href="https://music.apple.com/br/artist/victor-sza-ferreira/1449168271" target="_blank" rel="noopener">Apple Music</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="livro" class="band book">
+  <svg class="farm" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1050" cy="80" r="52" fill="#ffd23f"/><g fill="#fff"><path d="M850 90a24 24 0 0 1 44-12 20 20 0 0 1 36 12z"/></g><path d="M0 250Q220 130 520 230T1200 190V500H0z" fill="#8fd14f"/><path d="M0 330Q320 210 700 310T1200 270V500H0z" fill="#4fae45"/><g transform="translate(690 160)"><path d="M0 60h150v90H0z" fill="#e8402a"/><path d="M-16 64L75 0l91 64z" fill="#8c1d12"/><path d="M52 90h46v60H52z" fill="#fff7ee"/><path d="M52 90l46 60M98 90l-46 60" stroke="#e8402a" stroke-width="5"/><circle cx="75" cy="40" r="11" fill="#ffd23f"/></g><g transform="translate(920 165)"><path d="M-8 40h16v90H-8z" fill="#7a4a21"/><circle r="50" cy="6" fill="#2b7d33"/><circle cx="-34" cy="32" r="32" fill="#2b7d33"/><circle cx="34" cy="32" r="32" fill="#2b7d33"/><g fill="#ffb31a"><circle cx="-24" cy="20" r="8"/><circle cx="14" cy="-8" r="8"/><circle cx="34" cy="34" r="8"/></g></g><path d="M0 420Q400 330 800 400T1200 380V500H0z" fill="#25803a"/><path d="M40 352v64M110 340v64M180 332v64M640 336v60M710 342v60M780 350v60" stroke="#fff" stroke-width="10"/><path d="M20 366q90-22 180-22M20 388q90-22 180-22M620 350q90 6 180 18M620 370q90 6 180 18" stroke="#fff" stroke-width="7" fill="none"/><g transform="translate(1010 330)"><ellipse cx="0" cy="0" rx="46" ry="28" fill="#fff"/><path d="M-18-22q14 6 8 22t-20 6zM16-10q18-4 24 8t-14 14z" fill="#3a2a2a"/><circle cx="50" cy="-22" r="17" fill="#fff"/><ellipse cx="60" cy="-14" rx="11" ry="8" fill="#ffb3c4"/><circle cx="51" cy="-26" r="3" fill="#222"/><path d="M-32 22v26M-14 26v24M16 26v24M32 22v26" stroke="#3a2a2a" stroke-width="8"/></g><g transform="translate(830 372)"><ellipse cx="0" cy="0" rx="20" ry="15" fill="#fff"/><circle cx="16" cy="-14" r="9" fill="#fff"/><path d="M12-22l4-8 4 6 5-5v8z" fill="#e8402a"/><path d="M25-14l10 3-10 3z" fill="#ffb31a"/><circle cx="18" cy="-16" r="2" fill="#222"/><path d="M-4 14v12M6 14v12" stroke="#ffb31a" stroke-width="3"/></g></svg>
+  <div class="wrap">
+    <small>Meu livro infantil</small>
+    <h2>Uma Aventura na Fazenda da Vovó</h2>
+    <p>Uma história que escrevi para crianças, publicada na Amazon.</p>
+    <a class="btn main" href="https://www.amazon.com.br/dp/B0CW1H4DBP" target="_blank" rel="noopener">Ver o livro na Amazon</a>
+  </div>
+</section>
+
 <section id="trabalhos" class="band work">
   <div class="wrap">
     <h2>Trabalhos</h2>
     <p class="intro">Vídeos que editei para marcas do Pará: campanhas de saúde, datas comemorativas, segurança do trabalho, ESG e animação com IA. Toque para assistir.</p>
     <div id="works"></div>
-    <a class="btn line more" href="https://www.youtube.com/@victorferreira74" target="_blank" rel="noopener">Ver mais trabalhos no YouTube</a>
+  </div>
+</section>
+
+<section id="youtube" class="band tube">
+  <div class="wrap">
+    <div class="tubeHead">
+      <div><h2>Meu canal no <em>YouTube</em></h2><p>Comerciais e campanhas de varejo e datas especiais. Toque para assistir aqui mesmo.</p></div>
+      <a class="btn main" href="https://www.youtube.com/@victorferreira74" target="_blank" rel="noopener">Ver o canal completo</a>
+    </div>
+    <div class="ytGrid" id="yt"></div>
   </div>
 </section>
 
@@ -198,33 +263,6 @@ footer{background:var(--deep);color:var(--soft);font-size:14px;text-align:center
   </div>
 </section>
 
-<section id="musica" class="band music">
-  <div class="wrap">
-    <h2>Música e livro</h2>
-    <div class="musicGrid">
-      <div class="disc">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#120512"/><g fill="none" stroke="#ffffff1a"><circle cx="60" cy="60" r="50"/><circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="32"/></g><path d="M60 4a56 56 0 0 1 48 28" stroke="#ffffff30" stroke-width="3" fill="none"/><circle cx="60" cy="60" r="22" fill="#e8402a"/><circle cx="60" cy="60" r="12" fill="#ffb31a"/><circle cx="60" cy="60" r="3" fill="#120512"/></svg>
-        <div>
-          <h3>Victor SZA Ferreira</h3>
-          <p>Brega melody autoral, nas plataformas de música.</p>
-          <div class="btns">
-            <a class="btn main" href="https://open.spotify.com/artist/2aXOLK7ksqHecxcSOxXCGL" target="_blank" rel="noopener">Ouvir no Spotify</a>
-            <a class="btn line" href="https://music.apple.com/br/artist/victor-sza-ferreira/1449168271" target="_blank" rel="noopener">Apple Music</a>
-          </div>
-        </div>
-      </div>
-      <div class="disc">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="10" width="78" height="100" rx="6" fill="#7fb63d"/><rect x="22" y="10" width="10" height="100" rx="3" fill="#5c8a26"/><path d="M32 78q16-14 34-6t34-4v32a6 6 0 0 1-6 6H32z" fill="#4e7a1f"/><circle cx="78" cy="34" r="10" fill="#ffb31a"/><path d="M46 70h26v-14l-13-10-13 10z" fill="#e8402a"/><rect x="55" y="60" width="8" height="10" fill="#fff7ee"/></svg>
-        <div>
-          <h3>Uma Aventura na Fazenda da Vovó</h3>
-          <p>Meu livro infantil, publicado na Amazon.</p>
-          <div class="btns"><a class="btn main" href="https://www.amazon.com.br/dp/B0CW1H4DBP" target="_blank" rel="noopener">Ver na Amazon</a></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="contato" class="band contact">
   <div class="wrap">
     <h2>Vamos conversar?</h2>
@@ -241,8 +279,6 @@ footer{background:var(--deep);color:var(--soft);font-size:14px;text-align:center
 
 <script>
 {
-  let seed = 42;
-  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const clients = [
     {name:'Kapa Capital Facilities', sub:'Edição de vídeos para os 15 anos da empresa', color:'#1d8fd6', clips:[
       {n:1, t:'NR 32: uso de adornos em serviço', tag:'Segurança do trabalho'},
@@ -271,41 +307,20 @@ footer{background:var(--deep);color:var(--soft);font-size:14px;text-align:center
   document.querySelectorAll('.reel').forEach(r => r.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); r.scrollBy({left: (e.key === 'ArrowRight' ? 1 : -1) * r.clientWidth * .8, behavior: 'smooth'}); }
   }));
+  const yt = [['iFpkj8fapjc','Ofertas Casa Freitas'],['YWLf2cp-Ps8','Boa Vista Pisos e Revestimentos'],['dPF0iIjlPpQ','FarmaLíder: Verão 2020'],['_OFded5Hd00','Norte Tramontina'],['mAJiqxlRGCE','Esplanada: Passa Passa'],['aHCfK6CTYQ4','Inauguração FarmaLíder Doca']];
+  document.getElementById('yt').innerHTML = yt.map(([id, t]) => '<div class="yt"><a href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener" data-id="' + id + '" data-t="' + esc(t) + '"><span class="shot"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><svg viewBox="0 0 144 100" aria-hidden="true"><path d="M16 0h112a16 16 0 0 1 16 16v68a16 16 0 0 1-16 16H16A16 16 0 0 1 0 84V16A16 16 0 0 1 16 0z" fill="#e00b1c"/><path d="M57 27v46l40-23z" fill="#fff"/></svg></span><b>' + esc(t) + '</b></a></div>').join('');
+  document.querySelectorAll('.yt a').forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || a.querySelector('iframe')) return;
+    e.preventDefault();
+    vids.forEach(v => v.pause());
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.id + '?autoplay=1&playsinline=1&rel=0';
+    f.title = a.dataset.t; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    a.querySelector('.shot').replaceChildren(f);
+  }));
   const vids = [...document.querySelectorAll('.clip video')];
   vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v) o.pause(); })));
-
-  const s = document.getElementById('wave');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let amps = [], W = 0, H = 0, t0 = performance.now(), raf = 0;
-  const build = () => {
-    W = s.clientWidth; H = s.clientHeight;
-    const gap = W < 520 ? 7 : 9, n = Math.floor(W / gap);
-    seed = 42; amps = [];
-    for (let k = 0; k < n; k++) {
-      const env = Math.sin(Math.PI * k / n) ** .6;
-      const beat = .45 + .55 * Math.abs(Math.sin(k * .21) * Math.cos(k * .047));
-      amps.push(Math.max(.05, env * beat * (.55 + rnd() * .45)));
-    }
-    s.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    let html = '<line x1="0" x2="' + W + '" y1="' + H / 2 + '" y2="' + H / 2 + '" stroke="#ffffff22"/>';
-    amps.forEach((a, k) => {
-      const h = a * (H - 50), x = k * gap + gap / 2;
-      html += '<rect class="b" x="' + (x - 2) + '" y="' + (H / 2 + 12 - h / 2) + '" width="4" height="' + h.toFixed(1) + '" rx="2"/>';
-    });
-    html += '<line id="ph" y1="34" y2="' + H + '" stroke="#e8402a" stroke-width="3"/>';
-    s.innerHTML = html;
-    paint(still ? .62 : ((performance.now() - t0) / 14000) % 1);
-  };
-  const paint = p => {
-    const bars = s.querySelectorAll('.b'), cut = Math.floor(p * bars.length);
-    bars.forEach((r, k) => r.setAttribute('fill', k < cut ? '#ffb31a' : '#6a3a66'));
-    const ph = s.querySelector('#ph');
-    if (ph) { const x = p * W; ph.setAttribute('x1', x); ph.setAttribute('x2', x); }
-  };
-  const loop = () => { paint(((performance.now() - t0) / 14000) % 1); raf = setTimeout(() => requestAnimationFrame(loop), 120); };
-  const ro = new ResizeObserver(build);
-  ro.observe(s);
-  if (!still) loop();
 }
 </script>
 </body>
