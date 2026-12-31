@@ -54,7 +54,7 @@ footer{font-size:14px;margin-top:28px}footer a{color:inherit}
 <section id="meuS"><h2>Minhas rádios</h2><ul id="meu"></ul></section>
 <section id="famS" hidden><h2>Grandes rádios</h2><ul id="fam"></ul></section>
 <h2 id="ttl" aria-live="polite"></h2><ul id="list"></ul><div id="msg" role="status"></div><button id="more" hidden>Mostrar mais rádios</button>
-<footer>Catálogo aberto <a href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a>. Cada rádio transmite direto do próprio servidor.</footer>
+<footer>Catálogo aberto <a href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a>. O som vem do servidor de cada rádio.</footer>
 </main>
 <div id="player"><div><div id="now"><b id="nm">Nenhuma rádio tocando</b><span id="st">Toque em uma rádio para ouvir</span></div>
 <div id="ctl"><button id="prev" aria-label="Rádio anterior"><svg viewBox="0 0 24 24"><path d="M18 5v14L8 12zM5 5v14"/></svg></button><button id="play" aria-label="Tocar"></button><button id="next" aria-label="Próxima rádio"><svg viewBox="0 0 24 24"><path d="M6 5v14l10-7zM19 5v14"/></svg></button></div>
@@ -111,7 +111,7 @@ async function show(more){const my=++req;if(!more){off=0;list=[];$('list').repla
     list=[...list,...add];$('list').append(...add.map(s=>row(s,()=>list)));mark();$('more').hidden=d.length<40;say(list.length?'':'Nenhuma rádio encontrada. Tente outro gênero ou país.')
   }catch{if(my===req)say('Não consegui abrir o catálogo de rádios. Confira a internet.',true)}}
 let famous=[];
-async function loadFam(){const r=await Promise.allSettled(FAM.map(([name,countrycode])=>get(query({name,countrycode,limit:3}))));
+async function loadFam(){const r=await Promise.allSettled(FAM.map(([name,countrycode])=>get(query({name,countrycode,limit:3,is_https:'true'}))));
   famous=r.map(x=>x.value?.map(slim).find(ok)).filter(Boolean);const a=famous.find(s=>/antena 1/i.test(s.name));if(a){famous=famous.filter(s=>s!==a);meu=[...meu.filter(s=>s.id!==a.id&&s.id.startsWith('fixa-')),a];drawMeu()}
   $('fam').replaceChildren(...famous.map(s=>row(s,()=>famous)));vis();mark()}
 
