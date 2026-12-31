@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Dial do Mundo</title>
+<meta name="description" content="Rádios ao vivo do mundo inteiro: gire o dial, escolha a cidade e ouça.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a9dcc9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dial do Mundo">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#a9dcc9;--ink:#12312a;--red:#d5301b;--glass:#fffdf4;--soft:#c9ebde}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) 0 calc(150px + env(safe-area-inset-bottom))}
+main,header{max-width:900px;margin:auto;padding:0 16px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1{font:400 42px/1.05 Lobster,cursive;margin:20px 0 14px}h2{font-size:20px;font-weight:800;margin:26px 0 6px}
+[hidden]{display:none!important}
+#dial{position:relative;background:var(--glass);border-block:6px solid var(--ink);max-width:none}
+#dial::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--red);pointer-events:none}
+#track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 calc(50% - 75px)}
+#track::-webkit-scrollbar{display:none}
+#track button{flex:0 0 150px;scroll-snap-align:center;height:190px;padding:18px 6px 66px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;opacity:.62;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 15px) 0 100%/100% 24px no-repeat,linear-gradient(var(--ink),var(--ink)) 50% 100%/3px 50px no-repeat}
+#track button[aria-pressed=true]{opacity:1}
+#track b{font:400 27px/1.1 Lobster,cursive;background:var(--glass);padding:2px 6px;position:relative;z-index:1}#track span{font-size:14px;background:var(--glass);padding:0 6px;position:relative;z-index:1}
+#find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
+#find input,#find select{width:100%;height:48px;border:2px solid var(--ink);border-radius:10px;background:var(--glass);padding:0 12px}
+#chips{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:4px 16px;scrollbar-width:none}
+#chips button{flex:none;padding:0 16px;border-radius:22px;background:var(--soft);font-weight:600}
+#chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:center;border-bottom:1.5px solid #12312a40}
+li .go{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:10px 0}
+.logo{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.go b,.go small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.go small{font-size:14px}
+li.on .go b{color:#a51f0e}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;display:block;margin:auto}
+.fav[aria-pressed=true] svg{fill:var(--red);stroke:var(--red)}
+#msg{padding:22px 0}#msg button,#more{background:var(--ink);color:#fff;border-radius:10px;padding:0 18px;font-weight:600;margin-top:12px}
+footer{font-size:14px;margin-top:28px}footer a{color:inherit}
+#player{position:fixed;inset:auto 0 0;background:var(--ink);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
+#player>div{max-width:900px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+#now b,#now span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#now span{font-size:14px;color:#c9ebde}
+#ctl{display:flex;align-items:center;gap:2px}#ctl button{width:44px}#player #play{width:58px;height:58px;border-radius:50%;background:var(--red)}#play svg{fill:#fff}
+#sleep{grid-column:1/-1;justify-self:start;background:#ffffff1f;border-radius:10px;padding:0 14px;font-size:14px}
+#player.live #now span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff6a55;margin-right:7px;animation:p 1.4s infinite}@keyframes p{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1>Dial do Mundo</h1></header>
+<div id="dial"><div id="track" role="group" aria-label="Dial de cidades"></div></div>
+<main>
+<div id="find"><input id="q" type="search" placeholder="Buscar rádio" aria-label="Buscar rádio pelo nome" autocomplete="off"><select id="pais" aria-label="Escolher país"><option value="">Todos os países</option></select></div>
+<div id="chips"></div>
+<section id="famS" hidden><h2>Grandes rádios</h2><ul id="fam"></ul></section>
+<h2 id="ttl" aria-live="polite"></h2><ul id="list"></ul><div id="msg" role="status"></div><button id="more" hidden>Mostrar mais rádios</button>
+<footer>Catálogo aberto <a href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a>. Cada rádio transmite direto do próprio servidor.</footer>
+</main>
+<div id="player"><div><div id="now"><b id="nm">Nenhuma rádio tocando</b><span id="st">Toque em uma rádio para ouvir</span></div>
+<div id="ctl"><button id="prev" aria-label="Rádio anterior"><svg viewBox="0 0 24 24"><path d="M18 5v14L8 12zM5 5v14"/></svg></button><button id="play" aria-label="Tocar"></button><button id="next" aria-label="Próxima rádio"><svg viewBox="0 0 24 24"><path d="M6 5v14l10-7zM19 5v14"/></svg></button></div>
+<button id="sleep">Desligar sozinho: não</button></div></div>
+<audio id="au" preload="none"></audio>
+<script>{
+const $=i=>document.getElementById(i),au=$('au');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const names=new Intl.DisplayNames(['pt-BR'],{type:'region'}),pais=c=>{try{return c?names.of(c):''}catch{return c}};
+const CITY=[['','Mundo',''],['BR','Brasília','America/Sao_Paulo'],['PT','Lisboa','Europe/Lisbon'],['US','Nova York','America/New_York'],['GB','Londres','Europe/London'],['FR','Paris','Europe/Paris'],['ES','Madri','Europe/Madrid'],['IT','Roma','Europe/Rome'],['DE','Berlim','Europe/Berlin'],['NL','Amsterdã','Europe/Amsterdam'],['AR','Buenos Aires','America/Argentina/Buenos_Aires'],['CO','Bogotá','America/Bogota'],['MX','México','America/Mexico_City'],['JM','Kingston','America/Jamaica'],['CU','Havana','America/Havana'],['CA','Toronto','America/Toronto'],['AO','Luanda','Africa/Luanda'],['ZA','Joanesburgo','Africa/Johannesburg'],['EG','Cairo','Africa/Cairo'],['TR','Istambul','Europe/Istanbul'],['GR','Atenas','Europe/Athens'],['RU','Moscou','Europe/Moscow'],['IN','Mumbai','Asia/Kolkata'],['CN','Pequim','Asia/Shanghai'],['KR','Seul','Asia/Seoul'],['JP','Tóquio','Asia/Tokyo'],['AU','Sydney','Australia/Sydney']];
+const GEN=[['','Todas'],['*','Favoritas'],['news','Notícias'],['pop','Pop'],['rock','Rock'],['jazz','Jazz'],['classical','Clássica'],['electronic','Eletrônica'],['reggae','Reggae'],['mpb','MPB'],['sertanejo','Sertanejo'],['80s','Anos 80'],['sports','Esportes']];
+const FAM=[['BBC World Service','GB'],['Jovem Pan','BR'],['CBN','BR'],['Antena 1','BR'],['KEXP','US'],['NPR','US'],['FIP','FR'],['France Inter','FR'],['Cadena SER','ES'],['Radio Italia','IT'],['Deutschlandfunk','DE'],['RFM','PT']];
+const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>',HEART='<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.500a4 4 0 0 1 8 1.500c0 6-8 11-8 11z"/></svg>';
+let cc='',tag='',q='',off=0,list=[],queue=[],cur=null,want=false,req=0,hls=null,tune=0,favs=load('dial.favs',[]),timer=null,sleepEnd=0,hosts=null;
+
+// Catálogo: usa a lista de servidores e tenta o próximo se um falhar
+async function get(path){
+  if(!hosts){let h=[];try{h=[...new Set((await (await fetch('https://all.api.radio-browser.info/json/servers',{signal:AbortSignal.timeout(6000)})).json()).map(s=>s.name))].filter(n=>/^[a-z0-9.-]+\.radio-browser\.info$/.test(n)).sort(()=>Math.random()-.5)}catch{}
+    hosts=[...new Set([...h,'de1.api.radio-browser.info','fi1.api.radio-browser.info','all.api.radio-browser.info'])]}
+  let err;for(const h of [...hosts].slice(0,4)){try{const r=await fetch('https://'+h+path,{signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error(r.status);const d=await r.json();hosts=[h,...hosts.filter(x=>x!==h)];return d}catch(e){err=e}}
+  throw err}
+const slim=s=>({id:s.stationuuid,name:(s.name||'').trim(),url:s.url_resolved||s.url,cc:s.countrycode,state:s.state||'',icon:s.favicon||'',kb:s.bitrate|0,hls:!!s.hls});
+const ok=s=>s.name&&/^https:/.test(s.url||'');
+const query=o=>'/json/stations/search?'+new URLSearchParams({order:'clickcount',reverse:'true',hidebroken:'true',is_https:'true',...o});
+
+function row(s,from){const li=document.createElement('li');li.dataset.id=s.id;
+  const b=document.createElement('button');b.className='go';const l=document.createElement('span');l.className='logo';l.textContent=(s.name.match(/[\p{L}\p{N}]/u)||['?'])[0].toUpperCase();
+  if(/^https:/.test(s.icon)){const i=new Image;i.loading='lazy';i.alt='';i.referrerPolicy='no-referrer';i.onerror=()=>{i.remove();l.textContent=s.name[0].toUpperCase()};l.textContent='';i.src=s.icon;l.append(i)}
+  const t=document.createElement('span'),n=document.createElement('b'),m=document.createElement('small');n.textContent=s.name;m.textContent=[s.state,pais(s.cc),s.kb?s.kb+' kbps':''].filter(Boolean).join(', ');t.append(n,m);b.append(l,t);b.onclick=()=>{queue=from();cur?.id===s.id&&want?stop():start(s)};
+  const f=document.createElement('button');f.className='fav';f.innerHTML=HEART;f.setAttribute('aria-label','Favoritar '+s.name);f.setAttribute('aria-pressed',favs.some(x=>x.id===s.id));
+  f.onclick=()=>{const had=favs.some(x=>x.id===s.id);favs=had?favs.filter(x=>x.id!==s.id):[s,...favs];save('dial.favs',favs);document.querySelectorAll('li').forEach(e=>e.dataset.id===s.id&&e.querySelector('.fav').setAttribute('aria-pressed',!had));if(tag==='*')show()};
+  li.append(b,f);return li}
+const mark=()=>document.querySelectorAll('li').forEach(e=>e.classList.toggle('on',e.dataset.id===cur?.id));
+function say(t,retry){$('msg').textContent=t;if(retry){const b=document.createElement('button');b.textContent='Tentar de novo';b.onclick=()=>{hosts=null;show();if(!famous.length)loadFam()};$('msg').append(document.createElement('br'),b)}}
+
+async function show(more){const my=++req;if(!more){off=0;list=[];$('list').replaceChildren()}
+  $('more').hidden=true;const g=GEN.find(x=>x[0]===tag);
+  $('famS').hidden=!(famous.length&&!cc&&!tag&&!q);
+  $('ttl').textContent=tag==='*'?'Suas favoritas':q?'Resultados para “'+q+'”'+(cc?' em '+pais(cc):''):(tag?g[1]+': ':'')+(tag?'mais ouvidas':'Mais ouvidas')+(cc?', '+pais(cc):' no mundo');
+  if(tag==='*'){list=favs.filter(s=>(!cc||s.cc===cc)&&(!q||s.name.toLowerCase().includes(q.toLowerCase())));$('list').replaceChildren(...list.map(s=>row(s,()=>list)));mark();return say(list.length?'':favs.length?'Nenhuma favorita com esse filtro.':'Toque no coração de uma rádio para guardar aqui.')}
+  say('Sintonizando…');
+  try{const o={limit:40,offset:off};if(cc)o.countrycode=cc;if(tag)o.tag=tag;if(q)o.name=q;
+    const d=await get(query(o));if(my!==req)return;off+=40;const seen=new Set(list.map(s=>s.url)),add=d.map(slim).filter(s=>ok(s)&&!seen.has(s.url)&&seen.add(s.url));
+    list=[...list,...add];$('list').append(...add.map(s=>row(s,()=>list)));mark();$('more').hidden=d.length<40;say(list.length?'':'Nenhuma rádio encontrada. Tente outro gênero ou país.')
+  }catch{if(my===req)say('Não consegui abrir o catálogo de rádios. Confira a internet.',true)}}
+let famous=[];
+async function loadFam(){const r=await Promise.allSettled(FAM.map(([name,countrycode])=>get(query({name,countrycode,limit:3}))));
+  famous=r.map(x=>x.value?.map(slim).find(ok)).filter(Boolean);$('fam').replaceChildren(...famous.map(s=>row(s,()=>famous)));$('famS').hidden=!(famous.length&&!cc&&!tag&&!q);mark()}
+
+// Player
+function ui(t,live){$('st').textContent=t;$('player').classList.toggle('live',!!live);$('play').innerHTML=want?PAUSE:PLAY;$('play').setAttribute('aria-label',want?'Pausar':'Tocar');if('mediaSession'in navigator)navigator.mediaSession.playbackState=want?'playing':'paused'}
+let wd;function kill(){clearTimeout(wd);hls?.destroy();hls=null;au.pause();au.removeAttribute('src');au.load()}
+function fail(my){if(my!==tune)return;tune++;want=false;kill();ui('Fora do ar agora. Tente outra rádio')}
+const lib=()=>window.Hls?Promise.resolve():new Promise((y,n)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js';s.onload=y;s.onerror=()=>{s.remove();n()};document.head.append(s)});
+async function start(s){const my=++tune;kill();cur=s;want=true;save('dial.last',s);$('nm').textContent=s.name;ui('Sintonizando…');mark();
+  if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:s.name,artist:pais(s.cc)||'Rádio ao vivo',album:'Dial do Mundo',artwork:[{src:/^https:/.test(s.icon)?s.icon:new URL('icon.png',location.href).href}]});
+  wd=setTimeout(()=>fail(my),20000);
+  try{if((s.hls||/\.m3u8/i.test(s.url))&&!au.canPlayType('application/vnd.apple.mpegurl')){await lib();if(my!==tune)return;hls=new Hls();hls.on(Hls.Events.ERROR,(_,d)=>d.fatal&&fail(my));hls.loadSource(s.url);hls.attachMedia(au)}else au.src=s.url;
+    await au.play()}catch(e){if(my!==tune)return;if(e?.name==='NotAllowedError'){want=false;clearTimeout(wd);ui('Toque em play para ouvir')}else fail(my);return}
+  get('/json/url/'+encodeURIComponent(s.id)).catch(()=>{})}
+function stop(){tune++;want=false;kill();ui(cur?'Pausada':'Toque em uma rádio para ouvir')}
+function step(d){const l=queue.length?queue:list;if(!l.length)return;const i=l.findIndex(s=>s.id===cur?.id);start(l[i<0?0:(i+d+l.length)%l.length])}
+au.onplaying=()=>{if(want){clearTimeout(wd);ui('Ao vivo, '+(pais(cur.cc)||'internet'),true)}};
+au.onwaiting=()=>{if(want){ui('Carregando…');clearTimeout(wd);const my=tune;wd=setTimeout(()=>fail(my),20000)}};
+au.onerror=()=>{if(want&&!hls)fail(tune)};au.onended=()=>want&&fail(tune);
+au.onpause=()=>{if(want&&au.readyState>2&&!au.ended)stop()};
+const toggle=()=>want?stop():cur?start(cur):step(1);
+$('play').onclick=toggle;$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+if('mediaSession'in navigator)for(const[a,f]of[['play',()=>cur&&start(cur)],['pause',stop],['stop',stop],['previoustrack',()=>step(-1)],['nexttrack',()=>step(1)]])try{navigator.mediaSession.setActionHandler(a,f)}catch{}
+const SL=[0,15,30,60,90];let si=0;
+function sl(){const m=Math.ceil((sleepEnd-Date.now())/6e4);if(sleepEnd&&m<=0){sleepEnd=0;si=0;clearInterval(timer);stop()}$('sleep').textContent='Desligar sozinho: '+(sleepEnd?'em '+m+' min':'não')}
+$('sleep').onclick=()=>{si=(si+1)%SL.length;clearInterval(timer);sleepEnd=SL[si]?Date.now()+SL[si]*6e4:0;if(sleepEnd)timer=setInterval(sl,5000);sl()};
+au.ontimeupdate=()=>{if(sleepEnd&&Date.now()>=sleepEnd)sl()};
+
+// Dial
+const tr=$('track');tr.append(...CITY.map(([c,n,z])=>{const b=document.createElement('button'),t=document.createElement('b'),h=document.createElement('span');b.dataset.c=c;t.textContent=n;h.dataset.z=z;b.append(t,h);b.onclick=()=>pick(c,true);return b}));
+const clock=()=>tr.querySelectorAll('span').forEach(h=>h.textContent=h.dataset.z?new Date().toLocaleTimeString('pt-BR',{timeZone:h.dataset.z,hour:'2-digit',minute:'2-digit'}):'todas as rádios');clock();setInterval(clock,20000);
+const press=()=>{tr.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cc));if([...$('pais').options].some(o=>o.value===cc))$('pais').value=cc};
+let auto=0;
+function pick(c,move){if(move){const b=[...tr.children].find(b=>b.dataset.c===c);if(b){auto=Date.now()+900;tr.scrollTo({left:b.offsetLeft-(tr.clientWidth-b.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+  if(c===cc)return press();cc=c;press();show()}
+let sc;tr.addEventListener('scroll',()=>{clearTimeout(sc);sc=setTimeout(()=>{if(Date.now()<auto)return;const i=Math.max(0,Math.min(CITY.length-1,Math.round(tr.scrollLeft/150)));pick(CITY[i][0])},220)});
+const opts=cs=>{const v=cc;$('pais').replaceChildren(new Option('Todos os países',''),...cs.map(c=>[c,pais(c)]).sort((a,b)=>a[1].localeCompare(b[1],'pt')).map(([c,n])=>new Option(n,c)));$('pais').value=v};
+opts(CITY.map(c=>c[0]).filter(Boolean));$('pais').onchange=e=>pick(e.target.value,true);
+$('chips').append(...GEN.map(([t,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',t===tag);b.onclick=()=>{tag=t;[...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));show()};return b}));
+let qt;$('q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim();show()},400)};
+$('more').onclick=()=>show(true);
+cur=load('dial.last',null);if(cur){$('nm').textContent=cur.name;ui('Última que você ouviu')}else ui('Toque em uma rádio para ouvir');
+press();
+(async()=>{await show();loadFam();get('/json/countries').then(d=>opts([...new Set(d.map(c=>c.iso_3166_1).filter(c=>/^[A-Z]{2}$/.test(c)))])).catch(()=>{})})();
+}</script></body></html>
