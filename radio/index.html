@@ -51,6 +51,7 @@ footer{font-size:14px;margin-top:28px}footer a{color:inherit}
 <main>
 <div id="find"><input id="q" type="search" placeholder="Buscar rádio" aria-label="Buscar rádio pelo nome" autocomplete="off"><select id="pais" aria-label="Escolher país"><option value="">Todos os países</option></select></div>
 <div id="chips"></div>
+<section id="meuS"><h2>Minhas rádios</h2><ul id="meu"></ul></section>
 <section id="famS" hidden><h2>Grandes rádios</h2><ul id="fam"></ul></section>
 <h2 id="ttl" aria-live="polite"></h2><ul id="list"></ul><div id="msg" role="status"></div><button id="more" hidden>Mostrar mais rádios</button>
 <footer>Catálogo aberto <a href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a>. Cada rádio transmite direto do próprio servidor.</footer>
@@ -66,6 +67,9 @@ const names=new Intl.DisplayNames(['pt-BR'],{type:'region'}),pais=c=>{try{return
 const CITY=[['','Mundo',''],['BR','Brasília','America/Sao_Paulo'],['PT','Lisboa','Europe/Lisbon'],['US','Nova York','America/New_York'],['GB','Londres','Europe/London'],['FR','Paris','Europe/Paris'],['ES','Madri','Europe/Madrid'],['IT','Roma','Europe/Rome'],['DE','Berlim','Europe/Berlin'],['NL','Amsterdã','Europe/Amsterdam'],['AR','Buenos Aires','America/Argentina/Buenos_Aires'],['CO','Bogotá','America/Bogota'],['MX','México','America/Mexico_City'],['JM','Kingston','America/Jamaica'],['CU','Havana','America/Havana'],['CA','Toronto','America/Toronto'],['AO','Luanda','Africa/Luanda'],['ZA','Joanesburgo','Africa/Johannesburg'],['EG','Cairo','Africa/Cairo'],['TR','Istambul','Europe/Istanbul'],['GR','Atenas','Europe/Athens'],['RU','Moscou','Europe/Moscow'],['IN','Mumbai','Asia/Kolkata'],['CN','Pequim','Asia/Shanghai'],['KR','Seul','Asia/Seoul'],['JP','Tóquio','Asia/Tokyo'],['AU','Sydney','Australia/Sydney']];
 const GEN=[['','Todas'],['*','Favoritas'],['news','Notícias'],['pop','Pop'],['rock','Rock'],['jazz','Jazz'],['classical','Clássica'],['electronic','Eletrônica'],['reggae','Reggae'],['mpb','MPB'],['sertanejo','Sertanejo'],['80s','Anos 80'],['sports','Esportes']];
 const FAM=[['BBC World Service','GB'],['Jovem Pan','BR'],['CBN','BR'],['Antena 1','BR'],['KEXP','US'],['NPR','US'],['FIP','FR'],['France Inter','FR'],['Cadena SER','ES'],['Radio Italia','IT'],['Deutschlandfunk','DE'],['RFM','PT']];
+// Rádios fixas do topo. A Antena 1 entra pelo catálogo, em loadFam
+let meu=[['tiradentes','Rádio Tiradentes FM 97.1','https://radio02.zas.media/proxy/tiradente/stream'],['diario','Diário FM 92.9','https://hts02.brascast.com:8856/live'],['clube','Rádio Clube do Pará FM 106.9','https://carajas2.jmvstream.com/live']].map(([i,name,url])=>({id:'fixa-'+i,name,url,cc:'BR',state:'Belém, Pará',icon:'',kb:0,hls:false}));
+const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>',HEART='<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.500a4 4 0 0 1 8 1.500c0 6-8 11-8 11z"/></svg>';
 let cc='',tag='',q='',off=0,list=[],queue=[],cur=null,want=false,req=0,hls=null,tune=0,favs=load('dial.favs',[]),timer=null,sleepEnd=0,hosts=null;
 
@@ -89,11 +93,14 @@ function row(s,from){const li=document.createElement('li');li.dataset.id=s.id;
 const mark=()=>document.querySelectorAll('li').forEach(e=>e.classList.toggle('on',e.dataset.id===cur?.id));
 function say(t,retry){$('msg').textContent=t;if(retry){const b=document.createElement('button');b.textContent='Tentar de novo';b.onclick=()=>{hosts=null;show();if(!famous.length)loadFam()};$('msg').append(document.createElement('br'),b)}}
 
+const drawMeu=()=>$('meu').replaceChildren(...meu.map(s=>row(s,()=>meu)));
+function vis(){$('famS').hidden=!(famous.length&&!cc&&!tag&&!q);$('meuS').hidden=!!(tag||q||(cc&&cc!=='BR'))}
 async function show(more){const my=++req;if(!more){off=0;list=[];$('list').replaceChildren()}
   $('more').hidden=true;const g=GEN.find(x=>x[0]===tag);
-  $('famS').hidden=!(famous.length&&!cc&&!tag&&!q);
+  vis();
   $('ttl').textContent=tag==='*'?'Suas favoritas':q?'Resultados para “'+q+'”'+(cc?' em '+pais(cc):''):(tag?g[1]+': ':'')+(tag?'mais ouvidas':'Mais ouvidas')+(cc?', '+pais(cc):' no mundo');
   if(tag==='*'){list=favs.filter(s=>(!cc||s.cc===cc)&&(!q||s.name.toLowerCase().includes(q.toLowerCase())));$('list').replaceChildren(...list.map(s=>row(s,()=>list)));mark();return say(list.length?'':favs.length?'Nenhuma favorita com esse filtro.':'Toque no coração de uma rádio para guardar aqui.')}
+  if(q&&!more&&!tag&&(!cc||cc==='BR')){list=meu.filter(s=>plain(s.name).includes(plain(q)));$('list').append(...list.map(s=>row(s,()=>list)))}
   say('Sintonizando…');
   try{const o={limit:40,offset:off};if(cc)o.countrycode=cc;if(tag)o.tag=tag;if(q)o.name=q;
     const d=await get(query(o));if(my!==req)return;off+=40;const seen=new Set(list.map(s=>s.url)),add=d.map(slim).filter(s=>ok(s)&&!seen.has(s.url)&&seen.add(s.url));
@@ -101,7 +108,8 @@ async function show(more){const my=++req;if(!more){off=0;list=[];$('list').repla
   }catch{if(my===req)say('Não consegui abrir o catálogo de rádios. Confira a internet.',true)}}
 let famous=[];
 async function loadFam(){const r=await Promise.allSettled(FAM.map(([name,countrycode])=>get(query({name,countrycode,limit:3}))));
-  famous=r.map(x=>x.value?.map(slim).find(ok)).filter(Boolean);$('fam').replaceChildren(...famous.map(s=>row(s,()=>famous)));$('famS').hidden=!(famous.length&&!cc&&!tag&&!q);mark()}
+  famous=r.map(x=>x.value?.map(slim).find(ok)).filter(Boolean);const a=famous.find(s=>/antena 1/i.test(s.name));if(a){famous=famous.filter(s=>s!==a);meu=[...meu.filter(s=>s.id!==a.id&&s.id.startsWith('fixa-')),a];drawMeu()}
+  $('fam').replaceChildren(...famous.map(s=>row(s,()=>famous)));vis();mark()}
 
 // Player
 function ui(t,live){$('st').textContent=t;$('player').classList.toggle('live',!!live);$('play').innerHTML=want?PAUSE:PLAY;$('play').setAttribute('aria-label',want?'Pausar':'Tocar');if('mediaSession'in navigator)navigator.mediaSession.playbackState=want?'playing':'paused'}
@@ -113,7 +121,7 @@ async function start(s){const my=++tune;kill();cur=s;want=true;save('dial.last',
   wd=setTimeout(()=>fail(my),20000);
   try{if((s.hls||/\.m3u8/i.test(s.url))&&!au.canPlayType('application/vnd.apple.mpegurl')){await lib();if(my!==tune)return;hls=new Hls();hls.on(Hls.Events.ERROR,(_,d)=>d.fatal&&fail(my));hls.loadSource(s.url);hls.attachMedia(au)}else au.src=s.url;
     await au.play()}catch(e){if(my!==tune)return;if(e?.name==='NotAllowedError'){want=false;clearTimeout(wd);ui('Toque em play para ouvir')}else fail(my);return}
-  get('/json/url/'+encodeURIComponent(s.id)).catch(()=>{})}
+  if(!s.id.startsWith('fixa-'))get('/json/url/'+encodeURIComponent(s.id)).catch(()=>{})}
 function stop(){tune++;want=false;kill();ui(cur?'Pausada':'Toque em uma rádio para ouvir')}
 function step(d){const l=queue.length?queue:list;if(!l.length)return;const i=l.findIndex(s=>s.id===cur?.id);start(l[i<0?0:(i+d+l.length)%l.length])}
 au.onplaying=()=>{if(want){clearTimeout(wd);ui('Ao vivo, '+(pais(cur.cc)||'internet'),true)}};
@@ -142,6 +150,6 @@ $('chips').append(...GEN.map(([t,n])=>{const b=document.createElement('button');
 let qt;$('q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim();show()},400)};
 $('more').onclick=()=>show(true);
 cur=load('dial.last',null);if(cur){$('nm').textContent=cur.name;ui('Última que você ouviu')}else ui('Toque em uma rádio para ouvir');
-press();
+drawMeu();press();
 (async()=>{await show();loadFam();get('/json/countries').then(d=>opts([...new Set(d.map(c=>c.iso_3166_1).filter(c=>/^[A-Z]{2}$/.test(c)))])).catch(()=>{})})();
 }</script></body></html>
