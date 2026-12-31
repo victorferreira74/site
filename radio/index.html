@@ -44,9 +44,6 @@ footer{font-size:14px;margin-top:28px}footer a{color:inherit}
 #ctl{display:flex;align-items:center;gap:2px}#ctl button{width:44px}#player #play{width:58px;height:58px;border-radius:50%;background:var(--red)}#play svg{fill:#fff}
 #sleep{grid-column:1/-1;justify-self:start;background:#ffffff1f;border-radius:10px;padding:0 14px;font-size:14px}
 #player.live #now span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff6a55;margin-right:7px;animation:p 1.4s infinite}@keyframes p{50%{opacity:.25}}
-.beer svg{width:42px;height:42px;stroke:none}
-#pl{position:fixed;inset:0;z-index:10;background:#12312ad9;display:grid;align-items:end}#pl>div{background:var(--glass);width:100%;max-width:700px;margin:auto auto 0;border-radius:20px 20px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));max-height:100dvh;overflow:auto}
-#pl header{display:flex;align-items:center;justify-content:space-between;padding:0;gap:12px}#pl h2{margin:0;font:400 30px/1.1 Lobster,cursive}#pl header button{width:48px;height:48px}#pl iframe{display:block;width:100%;height:min(450px,62dvh);border:0;border-radius:12px;margin:10px 0}#pl p{margin:0 0 12px;font-size:15px}#pl a{display:block;text-align:center;background:var(--red);color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:13px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><h1>Dial do Mundo</h1></header>
@@ -62,7 +59,6 @@ footer{font-size:14px;margin-top:28px}footer a{color:inherit}
 <div id="player"><div><div id="now"><b id="nm">Nenhuma rádio tocando</b><span id="st">Toque em uma rádio para ouvir</span></div>
 <div id="ctl"><button id="prev" aria-label="Rádio anterior"><svg viewBox="0 0 24 24"><path d="M18 5v14L8 12zM5 5v14"/></svg></button><button id="play" aria-label="Tocar"></button><button id="next" aria-label="Próxima rádio"><svg viewBox="0 0 24 24"><path d="M6 5v14l10-7zM19 5v14"/></svg></button></div>
 <button id="sleep">Desligar sozinho: não</button></div></div>
-<div id="pl" role="dialog" aria-modal="true" aria-labelledby="plT" hidden><div><header><h2 id="plT">Pra tomar uma</h2><button id="plX" aria-label="Fechar playlist"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header><div id="plF"></div><p>Para ouvir as músicas inteiras, entre com sua conta do Apple Music no player ou abra no aplicativo.</p><a href="https://music.apple.com/br/playlist/pai-filhos/pl.u-aZb059xtyVeJB0" target="_blank" rel="noopener">Abrir no Apple Music</a></div></div>
 <audio id="au" preload="none"></audio>
 <script>{
 const $=i=>document.getElementById(i),au=$('au');
@@ -101,20 +97,14 @@ function row(s,from){const li=document.createElement('li');li.dataset.id=s.id;
 const mark=()=>document.querySelectorAll('li').forEach(e=>e.classList.toggle('on',e.dataset.id===cur?.id));
 function say(t,retry){$('msg').textContent=t;if(retry){const b=document.createElement('button');b.textContent='Tentar de novo';b.onclick=()=>{hosts=null;show();if(!famous.length)loadFam()};$('msg').append(document.createElement('br'),b)}}
 
-// Playlist do Victor: o player da Apple mostra sempre a versão atual da playlist
-const PL='https://embed.music.apple.com/br/playlist/pai-filhos/pl.u-aZb059xtyVeJB0',BEER='<svg viewBox="0 0 48 48"><path d="M33 20h4a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5h-4" fill="none" stroke="#fff" stroke-width="3.500"/><path d="M12 17h21v22a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z" fill="#f7a81b"/><path d="M17.500 23v13M22.500 23v13M27.500 23v13" stroke="#ffd876" stroke-width="2.500" stroke-linecap="round"/><path d="M10 17a5 5 0 0 1 4-8 7 7 0 0 1 12-2 6 6 0 0 1 9 7 4 4 0 0 1-3 6c-2 0-2 4-4.500 4S25 20 22 20z" fill="#fffdf4"/></svg>';
-function plRow(){const li=document.createElement('li');li.innerHTML='<button class="go"><span class="logo beer">'+BEER+'</span><span><b>Pra tomar uma</b><small>Playlist do Victor no Apple Music</small></span></button>';li.firstChild.onclick=plOpen;return li}
-function plOpen(){if(want)stop();const f=document.createElement('iframe');f.src=PL;f.title='Playlist Pra tomar uma';f.allow='autoplay *; encrypted-media *; fullscreen *; clipboard-write';f.setAttribute('sandbox','allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation');$('plF').replaceChildren(f);$('pl').hidden=false;$('plX').focus()}
-function plClose(){$('pl').hidden=true;$('plF').replaceChildren()}
-$('plX').onclick=plClose;$('pl').onclick=e=>e.target===$('pl')&&plClose();document.addEventListener('keydown',e=>e.key==='Escape'&&!$('pl').hidden&&plClose());
-const drawMeu=()=>$('meu').replaceChildren(...meu.map(s=>row(s,()=>meu)),plRow());
+const drawMeu=()=>$('meu').replaceChildren(...meu.map(s=>row(s,()=>meu)));
 function vis(){$('famS').hidden=!(famous.length&&!cc&&!tag&&!q);$('meuS').hidden=!!(tag||q||(cc&&cc!=='BR'))}
 async function show(more){const my=++req;if(!more){off=0;list=[];$('list').replaceChildren()}
   $('more').hidden=true;const g=GEN.find(x=>x[0]===tag);
   vis();
   $('ttl').textContent=tag==='*'?'Suas favoritas':q?'Resultados para “'+q+'”'+(cc?' em '+pais(cc):''):(tag?g[1]+': ':'')+(tag?'mais ouvidas':'Mais ouvidas')+(cc?', '+pais(cc):' no mundo');
   if(tag==='*'){list=favs.filter(s=>(!cc||s.cc===cc)&&(!q||s.name.toLowerCase().includes(q.toLowerCase())));$('list').replaceChildren(...list.map(s=>row(s,()=>list)));mark();return say(list.length?'':favs.length?'Nenhuma favorita com esse filtro.':'Toque no coração de uma rádio para guardar aqui.')}
-  if(q&&!more&&!tag&&(!cc||cc==='BR')){list=meu.filter(s=>plain(s.name).includes(plain(q)));$('list').append(...list.map(s=>row(s,()=>list)),...(plain('Pra tomar uma cerveja playlist').includes(plain(q))?[plRow()]:[]))}
+  if(q&&!more&&!tag&&(!cc||cc==='BR')){list=meu.filter(s=>plain(s.name).includes(plain(q)));$('list').append(...list.map(s=>row(s,()=>list)))}
   say('Sintonizando…');
   try{const o={limit:40,offset:off};if(cc)o.countrycode=cc;if(tag)o.tag=tag;if(q)o.name=q;
     const d=await get(query(o));if(my!==req)return;off+=40;const seen=new Set(list.map(s=>s.url)),add=d.map(slim).filter(s=>ok(s)&&!seen.has(s.url)&&seen.add(s.url));
