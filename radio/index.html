@@ -69,6 +69,7 @@ const GEN=[['','Todas'],['*','Favoritas'],['news','Notícias'],['pop','Pop'],['r
 const FAM=[['BBC World Service','GB'],['Jovem Pan','BR'],['CBN','BR'],['Antena 1','BR'],['KEXP','US'],['NPR','US'],['FIP','FR'],['France Inter','FR'],['Cadena SER','ES'],['Radio Italia','IT'],['Deutschlandfunk','DE'],['RFM','PT']];
 // Rádios fixas do topo. A Antena 1 entra pelo catálogo, em loadFam
 let meu=[['tiradentes','Rádio Tiradentes FM 97.1','https://radio02.zas.media/proxy/tiradente/stream'],['diario','Diário FM 92.9','https://hts02.brascast.com:8856/live'],['clube','Rádio Clube do Pará FM 106.9','https://carajas2.jmvstream.com/live']].map(([i,name,url])=>({id:'fixa-'+i,name,url,cc:'BR',state:'Belém, Pará',icon:'',kb:0,hls:false}));
+meu[0].alts=['https://radio01.zas.media/8018/stream'];
 const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>',HEART='<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.500a4 4 0 0 1 8 1.500c0 6-8 11-8 11z"/></svg>';
 let cc='',tag='',q='',off=0,list=[],queue=[],cur=null,want=false,req=0,hls=null,tune=0,favs=load('dial.favs',[]),timer=null,sleepEnd=0,hosts=null;
@@ -80,8 +81,11 @@ async function get(path){
   let err;for(const h of [...hosts].slice(0,4)){try{const r=await fetch('https://'+h+path,{signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error(r.status);const d=await r.json();hosts=[h,...hosts.filter(x=>x!==h)];return d}catch(e){err=e}}
   throw err}
 const slim=s=>({id:s.stationuuid,name:(s.name||'').trim(),url:s.url_resolved||s.url,cc:s.countrycode,state:s.state||'',icon:s.favicon||'',kb:s.bitrate|0,hls:!!s.hls});
-const ok=s=>s.name&&/^https:/.test(s.url||'');
-const query=o=>'/json/stations/search?'+new URLSearchParams({order:'clickcount',reverse:'true',hidebroken:'true',is_https:'true',...o});
+// Rádios em http passam pelo repasse do site; as que falharam somem da lista por um dia
+let relay=false,bad=load('dial.bad',{});for(const k in bad)if(Date.now()-bad[k]>864e5)delete bad[k];
+const src=s=>/^http:/.test(s.url)?'ouvir/'+s.id:s.url;
+const ok=s=>s.name&&!bad[s.id]&&(/^https:/.test(s.url||'')||relay&&!s.hls&&/^http:/.test(s.url||'')&&!/\.m3u8/i.test(s.url));
+const query=o=>'/json/stations/search?'+new URLSearchParams({order:'clickcount',reverse:'true',hidebroken:'true',...(relay?{}:{is_https:'true'}),...o});
 
 function row(s,from){const li=document.createElement('li');li.dataset.id=s.id;
   const b=document.createElement('button');b.className='go';const l=document.createElement('span');l.className='logo';l.textContent=(s.name.match(/[\p{L}\p{N}]/u)||['?'])[0].toUpperCase();
@@ -114,14 +118,20 @@ async function loadFam(){const r=await Promise.allSettled(FAM.map(([name,country
 // Player
 function ui(t,live){$('st').textContent=t;$('player').classList.toggle('live',!!live);$('play').innerHTML=want?PAUSE:PLAY;$('play').setAttribute('aria-label',want?'Pausar':'Tocar');if('mediaSession'in navigator)navigator.mediaSession.playbackState=want?'playing':'paused'}
 let wd;function kill(){clearTimeout(wd);hls?.destroy();hls=null;au.pause();au.removeAttribute('src');au.load()}
-function fail(my){if(my!==tune)return;tune++;want=false;kill();ui('Fora do ar agora. Tente outra rádio')}
+let tries=[],looked=false;
+const same=t=>plain(t).replace(/\b\d+ ?k(bps)?\b|\b(aac|mp3|hq|hd|radio|fm|am|live|ao vivo)\b/g,'').replace(/[^\p{L}\p{N}]/gu,'');
+async function others(s){if(s.id.startsWith('fixa-')||!same(s.name))return[];const d=await get(query({name:s.name.slice(0,40),countrycode:s.cc||'',limit:12}));return d.map(slim).filter(x=>x.id!==s.id&&ok(x)&&src(x)!==src(s)&&same(x.name)===same(s.name)).slice(0,3)}
+function fail(my){if(my!==tune)return;const k=++tune;kill();if(tries.length)return attempt();
+  if(!looked){looked=true;ui('Tentando outro endereço…');others(cur).catch(()=>[]).then(a=>{if(k!==tune)return;tries=a.map(x=>({u:src(x),h:x.hls}));tries.length?attempt():dead()});return}
+  dead()}
+function dead(){want=false;if(navigator.onLine&&!cur.id.startsWith('fixa-')){bad[cur.id]=Date.now();save('dial.bad',bad)}ui('Fora do ar agora. Tente outra rádio')}
 const lib=()=>window.Hls?Promise.resolve():new Promise((y,n)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js';s.onload=y;s.onerror=()=>{s.remove();n()};document.head.append(s)});
-async function start(s){const my=++tune;kill();cur=s;want=true;save('dial.last',s);$('nm').textContent=s.name;ui('Sintonizando…');mark();
+function start(s){cur=s;want=true;looked=false;tries=[{u:src(s),h:s.hls},...(s.alts||[]).map(u=>({u}))];save('dial.last',s);$('nm').textContent=s.name;mark();
   if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:s.name,artist:pais(s.cc)||'Rádio ao vivo',album:'Dial do Mundo',artwork:[{src:/^https:/.test(s.icon)?s.icon:new URL('icon.png',location.href).href}]});
-  wd=setTimeout(()=>fail(my),20000);
-  try{if((s.hls||/\.m3u8/i.test(s.url))&&!au.canPlayType('application/vnd.apple.mpegurl')){await lib();if(my!==tune)return;hls=new Hls();hls.on(Hls.Events.ERROR,(_,d)=>d.fatal&&fail(my));hls.loadSource(s.url);hls.attachMedia(au)}else au.src=s.url;
-    await au.play()}catch(e){if(my!==tune)return;if(e?.name==='NotAllowedError'){want=false;clearTimeout(wd);ui('Toque em play para ouvir')}else fail(my);return}
-  if(!s.id.startsWith('fixa-'))get('/json/url/'+encodeURIComponent(s.id)).catch(()=>{})}
+  if(!s.id.startsWith('fixa-'))get('/json/url/'+encodeURIComponent(s.id)).catch(()=>{});attempt()}
+async function attempt(){const my=++tune,{u,h}=tries.shift();kill();ui('Sintonizando…');wd=setTimeout(()=>fail(my),13000);
+  try{if((h||/\.m3u8/i.test(u))&&!au.canPlayType('application/vnd.apple.mpegurl')){await lib();if(my!==tune)return;hls=new Hls();hls.on(Hls.Events.ERROR,(_,d)=>d.fatal&&fail(my));hls.loadSource(u);hls.attachMedia(au)}else au.src=u;
+    await au.play()}catch(e){if(my!==tune)return;if(e?.name==='NotAllowedError'){tune++;want=false;kill();ui('Toque em play para ouvir')}else fail(my)}}
 function stop(){tune++;want=false;kill();ui(cur?'Pausada':'Toque em uma rádio para ouvir')}
 function step(d){const l=queue.length?queue:list;if(!l.length)return;const i=l.findIndex(s=>s.id===cur?.id);start(l[i<0?0:(i+d+l.length)%l.length])}
 au.onplaying=()=>{if(want){clearTimeout(wd);ui('Ao vivo, '+(pais(cur.cc)||'internet'),true)}};
@@ -151,5 +161,6 @@ let qt;$('q').oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.t
 $('more').onclick=()=>show(true);
 cur=load('dial.last',null);if(cur){$('nm').textContent=cur.name;ui('Última que você ouviu')}else ui('Toque em uma rádio para ouvir');
 drawMeu();press();
-(async()=>{await show();loadFam();get('/json/countries').then(d=>opts([...new Set(d.map(c=>c.iso_3166_1).filter(c=>/^[A-Z]{2}$/.test(c)))])).catch(()=>{})})();
+say('Sintonizando…');
+(async()=>{try{relay=(await (await fetch('ouvir/teste',{signal:AbortSignal.timeout(4000)})).text())==='ok'}catch{}await show();loadFam();get('/json/countries').then(d=>opts([...new Set(d.map(c=>c.iso_3166_1).filter(c=>/^[A-Z]{2}$/.test(c)))])).catch(()=>{})})();
 }</script></body></html>
